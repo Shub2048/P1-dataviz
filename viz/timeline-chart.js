@@ -115,7 +115,8 @@ export const isActive = (event, year) => event.start <= year && year <= event.en
  * chart or timeline to move it (arrow keys when focused); onYearChange(year) fires.
  * Hovering shows a tooltip: every visible value over the chart, event details over a mark.
  *
- * Options: marginRight (room for end labels), maxEndLabels (skip end labels when more
+ * Options: annotations ([{ series, year, lines, dx?, dy? }]: a note pinned to one point of a line),
+ * marginRight (room for end labels), maxEndLabels (skip end labels when more
  * lines than this are visible, so they don't pile up; the legend and tooltip still name them).
  *
  * Dot mode (opts.points instead of series): a scatterplot over time, linear y axis from 0
@@ -400,6 +401,32 @@ export function mountTimelineChart(root, opts) {
         return text;
       }),
     );
+    // Notes pinned to a point on a line (opts.annotations: [{ series, year, lines: [...], dx?, dy? }]):
+    // a ring on the point, a short leader and one or two lines of text. Hidden with their series.
+    for (const note of opts.annotations ?? []) {
+      const s = active.find((t) => t.key === note.series);
+      const i = years.indexOf(note.year);
+      const v = s?.values[i];
+      if (v == null) continue;
+      const px = x(i);
+      const py = y(v);
+      const tx = px + (note.dx ?? -16);
+      const ty = py + (note.dy ?? -46);
+      const g = svgEl("g", { class: "chart-note" });
+      // Leader from the ring to the nearest edge of the text block (above or below the point).
+      const below = ty > py;
+      const textTop = ty - (note.lines.length - 1) * 16 - 12;
+      g.append(
+        svgEl("circle", { class: "chart-note-ring", cx: px, cy: py, r: 6, stroke: s.color }),
+        svgEl("line", { class: "chart-note-leader", x1: px, y1: below ? py + 6 : py - 6, x2: tx, y2: below ? textTop - 2 : ty + 6 }),
+      );
+      note.lines.forEach((line, k) => {
+        const t = svgEl("text", { class: `chart-note-text${k === 0 ? " is-head" : ""}`, x: tx, y: ty - (note.lines.length - 1 - k) * 16, "text-anchor": "end" });
+        t.textContent = line;
+        g.append(t);
+      });
+      labels.append(g);
+    }
 
     drawSelected();
     if (hoverState) showHover(hoverState);
@@ -525,8 +552,28 @@ export function mountTimelineChart(root, opts) {
     dots.appendChild(ring);
     plot.classList.add("is-tracing");
     raiseHover(trace);
-    tip.replaceChildren(
-      el("div", "line-tip-year", `${point.sub} · ${years[point.index]}`),
+    tip.replaceChildren();
+    // Events that mention this crop: those covering this year, or else the most recent earlier one.
+    const year = years[point.index];
+    const related = point.events ?? [];
+    let shownEvents = related.filter((e) => isActive(e, year));
+    let earlier = false;
+    if (!shownEvents.length) {
+      const before = related.filter((e) => e.end < year).sort((a, b) => b.end - a.end || b.start - a.start);
+      if (before.length) [shownEvents, earlier] = [[before[0]], true];
+    }
+    if (shownEvents.length) {
+      const box = el("div", "tip-events");
+      for (const e of shownEvents.slice(0, 2)) {
+        const row = el("div", "tip-event");
+        row.append(el("span", "tip-event-when", `${earlier ? "Earlier · " : ""}${yearsLabel(e)}`), el("span", "tip-event-title", e.title));
+        box.append(row);
+      }
+      if (shownEvents.length > 2) box.append(el("div", "tip-event-more", `+${shownEvents.length - 2} more in the panel`));
+      tip.append(box);
+    }
+    tip.append(
+      el("div", "line-tip-year", `${point.sub} · ${year}`),
       el("div", "event-tip-title", point.label),
       el("div", "line-tip-value", formatValue(point.value)),
     );
@@ -538,16 +585,25 @@ export function mountTimelineChart(root, opts) {
   /** Nearest visible dot within reach of plot point p, or null. */
   function pointAt(p) {
     // Inside a bubble counts as a hit; the closest centre wins (so a small bubble on a big one is reachable).
-    let best = null;
-    let bestD = Infinity;
-    for (const d of pointNodes) {
-      const dx = x(d.point.index) - p.x;
-      const dy = y(d.point.value) - p.y;
-      const dist = dx * dx + dy * dy;
-      const reach = Math.max(9, d.point.r ?? 0);
-      if (dist <= reach * reach && dist < bestD) [best, bestD] = [d.point, dist];
+    // While a crop is searched or picked, its dots win over others in reach (on a linear scale small
+    // crops can sit on top of each other).
+    const nearest = (list) => {
+      let best = null;
+      let bestD = Infinity;
+      for (const d of list) {
+        const dx = x(d.point.index) - p.x;
+        const dy = y(d.point.value) - p.y;
+        const dist = dx * dx + dy * dy;
+        const reach = Math.max(9, d.point.r ?? 0);
+        if (dist <= reach * reach && dist < bestD) [best, bestD] = [d.point, dist];
+      }
+      return best;
+    };
+    if (matchTraces) {
+      const hit = nearest(pointNodes.filter((d) => matchTraces.has(d.point.trace)));
+      if (hit) return hit;
     }
-    return best;
+    return nearest(pointNodes);
   }
 
   function showHover(state) {

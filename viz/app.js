@@ -1,5 +1,5 @@
 import { mountTimelineChart, yearsLabel, isActive } from "./timeline-chart.js";
-import { CHARTS as COUNTRY_CHARTS, POINT_CHARTS, BAR_CHART, NITROGEN_CHART, bubbleCharts } from "./charts.js";
+import { CHARTS as COUNTRY_CHARTS, POINT_CHARTS, BAR_CHART, NITROGEN_CHART, PEOPLE_CHART, bubbleCharts } from "./charts.js";
 import { mountBarChart, topCrops as barCrops } from "./bar-chart.js";
 import { buildCropColors, cropColor } from "./colors.js";
 
@@ -59,8 +59,8 @@ function el(tag, className, text) {
   return node;
 }
 
-const [data, events, cropData, cropShares, cropColorFile, bubbleData, nitrogenData] = await Promise.all(
-  ["./data/gpin.json", "./data/events.json", "./data/crops-by-country.json", "./data/crop-shares.json", "./data/crop-colors.json", "./data/area-yield-export.json", "./data/nitrogen.json"].map(async (url) => {
+const [data, events, cropData, cropShares, cropColorFile, bubbleData, nitrogenData, peopleData] = await Promise.all(
+  ["./data/gpin.json", "./data/events.json", "./data/crops-by-country.json", "./data/crop-shares.json", "./data/crop-colors.json", "./data/area-yield-export.json", "./data/nitrogen.json", "./data/people.json"].map(async (url) => {
     const response = await fetch(url);
     if (!response.ok) throw new Error(`Failed to load ${url} (${response.status})`);
     return response.json();
@@ -133,9 +133,52 @@ function nitrogenChart(config) {
   };
 }
 
+// People in agriculture: align every table to the timeline.
+for (const key of ["workers", "indiaBySex", "valuePerWorker"]) {
+  const t = peopleData[key];
+  for (const name of Object.keys(t.series)) t.series[name] = alignTo(t.years, t.series[name]);
+}
+/** First and last timeline year with a value in any of these series. */
+function dataYears(seriesList) {
+  const has = years.filter((_, i) => seriesList.some((s) => s[i] != null));
+  return [has[0], has.at(-1)];
+}
+/** "People working in agriculture": each view reads one people.json table; units, axis and years follow it. */
+function peopleChart(config) {
+  const view = () => config.views.find((v) => v.key === viewStateOf.get(config.id)) ?? config.views[0];
+  const table = () => peopleData[view().table];
+  return {
+    ...config,
+    kind: "countries",
+    values: (_, country) => table().series[country] ?? years.map(() => null),
+    get range() {
+      return dataYears(Object.values(table().series));
+    },
+    get format() {
+      return view().format;
+    },
+    get yTitle() {
+      return view().yTitle;
+    },
+    get method() {
+      return view().method;
+    },
+    get statLabel() {
+      return view().statLabel;
+    },
+    get annotations() {
+      return view().annotations;
+    },
+    get currentView() {
+      return view().key;
+    },
+  };
+}
+
 const CHARTS = [
   ...COUNTRY_CHARTS.map((c) => ({ ...c, kind: "countries" })),
   nitrogenChart(NITROGEN_CHART),
+  peopleChart(PEOPLE_CHART),
   { ...BAR_CHART, range: [cropData.yearMin, cropData.yearMax] },
   ...POINT_CHARTS.map((c) => ({ ...c, range: [cropData.yearMin, cropData.yearMax] })),
   ...bubbleCharts(
@@ -187,6 +230,7 @@ function bubblePointsFor(def) {
         label: shortCrop(crop.name),
         sub: `#${crop.rank} by exports`,
         note: `Exports ${exp > 0 ? formatUsd(exp) : "none"} · area ${Math.round(crop.area[i] ?? 0).toLocaleString("en-US")} ha`,
+        events: eventsForCrop(def.country, crop.name),
       });
     });
   }
@@ -201,6 +245,68 @@ function topCrops(measure, year, country) {
   return (cropData.series[measure]?.[String(year)]?.[country] ?? [])
     .map(([crop, value], i) => ({ crop, value, rank: i + 1 }))
     .filter((c) => c.value > 0);
+}
+
+// ---------- crops mentioned in the event panels ----------
+// A crop's dots show, at the top of their tooltip, the events in that country whose title, text or
+// figures mention the crop. Names are matched as whole words, singular or plural, plus a few synonyms.
+const CROP_WORDS = {
+  "Soya beans": ["soybean", "soy", "soya bean"],
+  "Maize (corn)": ["maize", "corn"],
+  "Seed cotton": ["cotton"],
+  "Seed cotton, unginned": ["cotton"],
+  "Cotton lint, ginned": ["cotton"],
+  "Sugar cane": ["sugar cane", "sugarcane"],
+  "Rape or colza seed": ["rapeseed"],
+  "Chick peas, dry": ["chickpea"],
+  "Green garlic": ["garlic"],
+  "Tea leaves": ["tea"],
+  "Coffee, green": ["coffee"],
+  "Unmanufactured tobacco": ["tobacco"],
+  "Groundnuts, excluding shelled": ["groundnut"],
+  "Millet": ["millet"],
+  "Rice": ["rice"],
+};
+const SKIP_CROPS = /^Other /; // catch-all groups ("Other vegetables") match nothing
+const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+/** "potatoes" -> /\bpotato(es|s)?\b/ ; "beans" (dry beans) must not match "soya beans" or "soybeans". */
+function cropPattern(crop) {
+  if (SKIP_CROPS.test(crop)) return null;
+  const words = CROP_WORDS[crop] ?? [shortCrop(crop).split(",")[0].toLowerCase()];
+  const parts = words.map((w) => {
+    const stem = w.replace(/ies$/, "y").replace(/oes$/, "o").replace(/s$/, "");
+    return escapeRe(stem) + (stem.endsWith("y") ? "(?:ies|y)" : "(?:es|s)?");
+  });
+  const notSoy = crop.startsWith("Beans") ? "(?<!soya |soy)" : "";
+  return new RegExp(`${notSoy}\\b(?:${parts.join("|")})\\b`, "i");
+}
+const OTHER_COUNTRY = {
+  Brazil: /\b(China|Chinese|India|Indian)\b/,
+  "China (mainland)": /\b(Brazil|Brazilian|India|Indian)\b/,
+  India: /\b(Brazil|Brazilian|China|Chinese)\b/,
+};
+/** An event's sentences (title, text, figures), minus any that are about one of the other two countries
+ *  ("The same oil shock pushed Brazil to start making fuel from sugar cane" is not about India's cane). */
+function eventSentences(e, country) {
+  const sentences = [e.title, ...e.description.split(/(?<=[.!?])\s+/), ...(e.numbers ?? [])];
+  return sentences.filter((s) => !OTHER_COUNTRY[country].test(s));
+}
+const relatedCache = new Map();
+/** The events in `country` that mention `crop`: [{ label, title, start, end }], oldest first. */
+function eventsForCrop(country, crop) {
+  const key = `${country}|${crop}`;
+  if (!relatedCache.has(key)) {
+    const re = cropPattern(crop);
+    relatedCache.set(
+      key,
+      re
+        ? events
+            .filter((e) => e.country === country && eventSentences(e, country).some((s) => re.test(s)))
+            .map((e) => ({ label: e.label, title: e.title, start: e.start, end: e.end }))
+        : [],
+    );
+  }
+  return relatedCache.get(key);
 }
 
 /** Dot charts: every crop of every country in every year, one dot each. */
@@ -221,6 +327,7 @@ function pointsFor(def) {
           shape: COUNTRY_SHAPES[country],
           label: shortCrop(crop),
           sub: `${shortName(country)} · #${rank}`,
+          events: eventsForCrop(country, crop),
         });
       }
     }
@@ -434,6 +541,7 @@ function mountChart() {
     events: events.map((e) => ({ ...e, row: e.country, color: COUNTRY_COLORS[e.country] })),
     yTitle: def.yTitle,
     formatValue: def.format,
+    annotations: def.annotations, // notes pinned to a point on a line (e.g. COVID-19 on farm workers)
     maxEndLabels: MAX_END_LABELS,
     ariaLabel: def.country
       ? `${def.label}, ${years[0]} to ${years.at(-1)}, with a timeline of events in ${shortName(def.country)}`
@@ -449,6 +557,8 @@ function mountChart() {
   chart.setFocusRow(panelCountry());
   applyHidden();
   renderViewControls(def);
+  // Crop scatterplots (production and area): slightly lighter dots by default (see .is-softer-dots).
+  root.classList.toggle("is-softer-dots", def.kind === "points");
   $("#bar-controls").hidden = def.kind !== "bars";
   $("#bubble-controls").hidden = def.kind !== "bubbles";
   for (const b of document.querySelectorAll("#bubble-controls button")) b.setAttribute("aria-pressed", String(b.dataset.bubbleCountry === def.country));
@@ -766,6 +876,20 @@ function renderPanel() {
           row.append(el("span", "stat-rank", ""), el("span"), el("span", "stat-name", label), el("span", "stat-value", value == null ? "–" : def.format(value)));
           rows.push(row);
         }
+      }
+      statList.replaceChildren(...rows);
+      statList.hidden = false;
+    }
+    // Farm workers, India: the same number split into men and women.
+    const bySex = def.id === "farm-workers" && def.currentView === "workers" && country === "India" ? peopleData.indiaBySex.series : null;
+    if (bySex && v != null) {
+      const rows = [el("li", "stat-group", "By sex")];
+      for (const [name, label] of [["Men", "Men"], ["Women", "Women"]]) {
+        const value = bySex[name]?.[i];
+        const row = el("li", "stat-row");
+        const share = value != null ? ` (${Math.round((value / v) * 100)}%)` : "";
+        row.append(el("span", "stat-rank", ""), el("span"), el("span", "stat-name", `${label}${share}`), el("span", "stat-value", value == null ? "–" : def.format(value)));
+        rows.push(row);
       }
       statList.replaceChildren(...rows);
       statList.hidden = false;

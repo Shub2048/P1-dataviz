@@ -115,6 +115,88 @@ export const NITROGEN_CHART = {
 };
 
 /**
+ * "People working in agriculture": three-country line chart from data/people.json (FAOSTAT). `views`
+ * switch between the number of farm workers (2000–2023) and output per worker (1991–2024); each view
+ * names its `table` in people.json and has its own format.
+ */
+const millionsOf = (v, { axis } = {}) => (axis ? String(Math.round(v)) : `${v.toFixed(1)} million`);
+const usd = (v, { axis } = {}) => (axis ? `$${Math.round(v).toLocaleString("en-US")}` : `$${Math.round(v).toLocaleString("en-US")}`);
+export const PEOPLE_CHART = {
+  id: "farm-workers",
+  label: "People working in agriculture",
+  views: [
+    {
+      key: "workers",
+      button: "Farm workers",
+      table: "workers",
+      format: millionsOf,
+      yTitle: "people working in agriculture (millions)",
+      method: "People working in agriculture itself (crops, livestock, fishing, forestry), millions, 2000–2023",
+      statLabel: "people working in agriculture",
+      // On the chart: India's 2020 jump, when COVID-19 lockdowns sent city workers back to their villages.
+      annotations: [{ series: "India", year: 2020, lines: ["COVID-19: +17 million", "back to villages and farms"], dx: -14, dy: 104 }],
+    },
+    {
+      key: "output",
+      button: "Output per worker",
+      table: "valuePerWorker",
+      format: usd,
+      yTitle: "value added per worker (US$, 2015 prices)",
+      method: "Agricultural value added per worker, constant 2015 US dollars, 1991–2024",
+      statLabel: "value added per farm worker",
+    },
+  ],
+  about: [
+    {
+      lead: true,
+      heading: "What it shows",
+      html: `How many people work in farming itself in each country, and how much each of them produces.
+        As countries grow richer, people usually leave the land for factory and city jobs, while the
+        farmers who stay produce more each.`,
+    },
+    {
+      heading: "How to read it",
+      html: `On <strong>Farm workers</strong>, each line is millions of people. China’s farm workforce
+        halved, from ${n("360 million")} in 2000 to ${n("170 million")} in 2023, as people moved to the
+        cities and land was rented to bigger farms. India’s slipped to ${n("202 million")} in 2019, then jumped to
+        ${n("219 million")} in 2020 and reached ${n("246 million")} by 2023.
+        Brazil’s is far smaller, ${n("10")} to ${n("8 million")}, so its line runs along the bottom.`,
+    },
+    {
+      heading: "India and COVID-19",
+      html: `When India locked down in March 2020, factories, building sites and city shops closed overnight,
+        and millions of migrant workers walked, cycled or rode trucks hundreds of kilometres back to their
+        home villages. With no other work, many turned to the family farm: the number of people working in
+        agriculture rose by ${n("17 million")} in a single year, from ${n("202 million")} in 2019 to
+        ${n("219 million")} in 2020, reversing two decades of people leaving farming. Output per worker
+        fell at the same time, from ${n("$2,122")} to ${n("$2,033")}, because more people were sharing the
+        same land. Many did not go back to the cities, and by 2023 farming employed ${n("246 million")}.`,
+    },
+    {
+      heading: "Output per worker",
+      html: `This view divides the value farming adds to the economy by the number of farm workers, at
+        2015 prices so inflation is taken out. Between 1991 and 2024 it rose from ${n("$2,900")} to
+        ${n("$12,800")} in Brazil and from ${n("$950")} to ${n("$8,400")} in China, but only from
+        ${n("$955")} to ${n("$2,100")} in India, where farms are small and many people share the work.`,
+    },
+    {
+      heading: "India’s women farmers",
+      html: `Select India in the panel to see workers by sex. Women working in farming fell from
+        ${n("78 million")} in 2000 to about ${n("61 million")} in the late 2010s, then rose to
+        ${n("96 million")} by 2023, while the number of men stayed between ${n("137")} and
+        ${n("150 million")}.`,
+    },
+    {
+      caveat: true,
+      heading: "What it doesn’t show",
+      html: `People working in agriculture are counted from FAOSTAT’s agrifood-system employment, minus
+        food processing, trade, transport and services. It counts people whose main job is farming, so
+        family members who help part-time may be missed, especially women.`,
+    },
+  ],
+};
+
+/**
  * "Top crops": one stacked bar per country for the year on the dotted line, top 10 or top 20 crops by
  * production or area harvested (data/crops-by-country.json), biggest crop at the bottom.
  * kind "bars" = no time axis: drawn above a timeline-only strip.
