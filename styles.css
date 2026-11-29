@@ -1,0 +1,2392 @@
+/*
+ * FINAL 1 - long-form story layout.
+ * Serif (Merriweather) for headlines and reading text; sans (Source Sans Pro)
+ * for every label, date, number and piece of UI. Fonts come from fonts.css.
+ */
+:root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --ink: #1a1a1a;
+  --ink-2: #404040;
+  --muted: #666666;
+  --rule: #e2e2e2;
+  --tint: #f5f5f3;
+  --accent: #d64000;
+  --col: 42rem;
+
+  --brazil: #1baf7a;
+  --china: #eb6834;
+  --india: #2a78d6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+section,
+h2 {
+  scroll-margin-top: 4rem; /* clear the sticky top bar */
+}
+
+.col {
+  width: min(var(--col), calc(100% - 2.5rem));
+  margin-inline: auto;
+}
+
+/* ---------- top bar ---------- */
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--bg);
+  border-bottom: 1px solid var(--rule);
+}
+
+.topbar-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: min(72rem, calc(100% - 2.5rem));
+  margin-inline: auto;
+  padding: 0.7rem 0;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+}
+
+.topbar-title {
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.topbar-meta {
+  color: var(--muted);
+}
+
+/* ---------- hero ---------- */
+
+.hero {
+  padding: clamp(2.5rem, 7vw, 4.5rem) 0 1.5rem;
+}
+
+.kicker {
+  margin: 0 0 0.9rem;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+h1 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.dek {
+  margin: 1.1rem 0 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.1rem, 2.2vw, 1.3rem);
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+.byline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin: 1.75rem 0 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.byline span {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* ---------- reading text ---------- */
+
+.body p,
+.country p,
+.starting-lines p {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: var(--ink);
+}
+
+.body p {
+  margin: 0 0 1.3rem;
+}
+
+h2 {
+  margin: 2.75rem 0 1rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.4rem, 3vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+strong {
+  font-weight: 700;
+}
+
+/* Numbers inside reading text stay in the sans, as data. */
+.num {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- country sections ---------- */
+
+.country {
+  margin-top: 3.5rem;
+  padding-top: 2rem;
+  border-top: 3px solid var(--ink);
+}
+
+.country[data-country="india"] { --c: var(--india); }
+.country[data-country="china"] { --c: var(--china); }
+.country[data-country="brazil"] { --c: var(--brazil); }
+
+.country-tag {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.6rem;
+  font-family: var(--font-sans) !important;
+  font-size: 0.9rem !important;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.2 !important;
+}
+
+.swatch {
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 2px;
+  background: var(--c);
+}
+
+h3 {
+  margin: 0 0 1.75rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.3rem, 2.8vw, 1.6rem);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+/* Dated entries: sans date label on a vertical rule in the country colour. */
+.timeline {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.timeline li {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+  gap: 1.25rem;
+  position: relative;
+  padding-bottom: 1.4rem;
+}
+
+.timeline li::before {
+  content: "";
+  position: absolute;
+  left: 7.5rem;
+  top: 0.55rem;
+  bottom: -0.55rem;
+  margin-left: 0.6rem;
+  border-left: 2px solid var(--rule);
+}
+
+.timeline li:last-child::before {
+  display: none;
+}
+
+.timeline li::after {
+  content: "";
+  position: absolute;
+  left: 7.5rem;
+  top: 0.45rem;
+  width: 0.7rem;
+  height: 0.7rem;
+  margin-left: calc(0.6rem - 0.3rem);
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: 0 0 0 3px var(--bg);
+}
+
+.when {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.6;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.timeline p {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+@media (max-width: 560px) {
+  .timeline li {
+    grid-template-columns: 1fr;
+    gap: 0.2rem;
+    padding-left: 1.4rem;
+  }
+  .timeline li::before,
+  .timeline li::after {
+    left: 0;
+  }
+  .when {
+    text-align: left;
+  }
+  .timeline p {
+    padding-left: 0;
+  }
+}
+
+/* Closing summary per country. */
+.agenda {
+  margin-top: 1rem;
+  padding: 1.1rem 1.3rem 1.2rem;
+  background: var(--tint);
+  border-left: 4px solid var(--c);
+}
+
+.agenda-label {
+  margin: 0 0 0.35rem !important;
+  font-family: var(--font-sans) !important;
+  font-size: 0.85rem !important;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted) !important;
+  line-height: 1.3 !important;
+}
+
+.agenda p {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+/* ---------- call to action ---------- */
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 2.75rem;
+  padding: 0.7rem 1.1rem;
+  border: 1px solid var(--ink);
+  border-radius: 3px;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.cta:hover {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.cta:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ---------- 1961: three starting lines ---------- */
+
+.starting-lines {
+  margin-top: 4rem;
+  padding: clamp(2.5rem, 6vw, 4rem) 0;
+  background: var(--tint);
+  border-block: 1px solid var(--rule);
+}
+
+.starting-lines .kicker {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  line-height: 1.3;
+  color: var(--accent);
+}
+
+.starting-lines h2 {
+  margin-top: 0;
+  font-size: clamp(1.7rem, 4vw, 2.3rem);
+}
+
+.starting-lines p:not(.kicker) {
+  margin: 0;
+  font-size: 1.2rem;
+  line-height: 1.75;
+}
+
+/* ---------- how to use ---------- */
+
+.how-to {
+  padding-bottom: 5rem;
+}
+
+.steps {
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  line-height: 1.75;
+}
+
+.steps li {
+  counter-increment: step;
+  position: relative;
+  padding-left: 2.75rem;
+  margin-bottom: 1rem;
+}
+
+.steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0.15rem;
+  width: 1.8rem;
+  height: 1.8rem;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--bg);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.8rem;
+  text-align: center;
+}
+
+.body p.note {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.how-to {
+  padding-top: 2rem; /* no heading: the steps sit a little below the "Three starting lines" band */
+  padding-bottom: 1rem;
+}
+
+/* =====================================================================
+   events.html - the detailed events only view
+   ===================================================================== */
+
+a.topbar-title {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.topbar-back {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.topbar-back:hover,
+a.topbar-title:hover {
+  text-decoration: underline;
+}
+
+/* Jump-to-country links, sticky just under the top bar. */
+.jump {
+  position: sticky;
+  top: 2.75rem;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.6rem;
+  margin-top: 2rem;
+  padding: 0.6rem 0;
+  background: var(--bg);
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--font-sans);
+}
+
+.jump-label {
+  margin-right: 0.25rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.jump a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.jump a:hover {
+  border-color: var(--ink);
+}
+
+.jump a[data-country="india"] { --c: var(--india); }
+.jump a[data-country="china"] { --c: var(--china); }
+.jump a[data-country="brazil"] { --c: var(--brazil); }
+
+/* Sticky top bar + jump bar: land section headings below both. */
+.country {
+  scroll-margin-top: 6.5rem;
+}
+
+.country-lead {
+  margin: 0 0 2rem;
+}
+
+/* "Before 1961" dropdown at the start of each country in events.html: that country's part of the
+   main story's brief history, closed by default. */
+.pre1961 {
+  margin: 0 0 1.5rem;
+  border: 1px solid var(--rule);
+  border-left: 4px solid var(--c, var(--ink));
+  background: var(--tint);
+}
+
+.pre1961 summary {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.9rem 3rem 0.9rem 1.1rem;
+  position: relative;
+  list-style: none;
+  cursor: pointer;
+  font-family: var(--font-sans);
+}
+
+.pre1961 summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Chevron: points down when closed, up when open. */
+.pre1961 summary::after {
+  content: "";
+  position: absolute;
+  right: 1.2rem;
+  top: 50%;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-right: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+  transform: translateY(-70%) rotate(45deg);
+  transition: transform 150ms;
+}
+
+.pre1961[open] summary::after {
+  transform: translateY(-20%) rotate(-135deg);
+}
+
+.pre1961 summary:hover .pre1961-title {
+  text-decoration: underline;
+}
+
+.pre1961 summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.pre1961-kicker {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.pre1961-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.pre1961-body {
+  padding: 0.5rem 1.1rem 1.5rem;
+  background: var(--bg);
+  border-top: 1px solid var(--rule);
+}
+
+.pre1961-body p {
+  font-family: var(--font-serif);
+  font-size: 1.02rem;
+  line-height: 1.75;
+  color: var(--ink);
+}
+
+.pre1961-body .timeline {
+  margin-top: 1.25rem;
+}
+
+.pre1961-body .agenda {
+  margin-top: 0.5rem;
+}
+
+/* Visuals inside the timeline: sit in the text column, on the timeline rule, without a dot. */
+.timeline li.timeline-figures::after {
+  display: none;
+}
+
+.figure-row {
+  grid-column: 2;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1rem 1.25rem;
+  padding-left: 1.25rem;
+}
+
+.figure-row[data-count="1"] {
+  grid-template-columns: minmax(0, 24rem);
+}
+
+@media (max-width: 560px) {
+  .figure-row {
+    grid-column: 1;
+    padding-left: 0;
+  }
+}
+
+.story-figure {
+  margin: 0;
+}
+
+.figure-media {
+  display: block;
+  border: 1px solid var(--rule);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.figure-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* No cleared image yet: a card that links to the source. */
+.figure-placeholder {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+  aspect-ratio: 16 / 9;
+  padding: 1rem;
+  background:
+    repeating-linear-gradient(135deg, transparent 0 10px, rgba(0, 0, 0, 0.025) 10px 20px),
+    var(--tint);
+  font-family: var(--font-sans);
+}
+
+.figure-placeholder:hover {
+  border-color: var(--ink);
+}
+
+.figure-placeholder:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.figure-kind {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.figure-open {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.story-figure figcaption {
+  margin-top: 0.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+
+.story-figure figcaption strong {
+  color: var(--ink);
+}
+
+.figure-credit {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.figure-credit a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.figure-credit a:hover {
+  color: var(--ink);
+}
+
+.sources {
+  margin-top: 4rem;
+  padding-bottom: 5rem;
+}
+
+.source-list {
+  margin: 0 0 2rem;
+  padding-left: 1.1rem;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.source-list a {
+  color: var(--ink);
+  text-decoration-color: var(--rule);
+  text-underline-offset: 2px;
+}
+
+.source-list a:hover {
+  text-decoration-color: var(--ink);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* =====================================================================
+   The visualization: chart + timeline (left), panel (right).
+   Everything here is data or UI, so it is all sans.
+   ===================================================================== */
+
+.viz {
+  --panel: #ffffff;
+  --line: var(--rule);
+  --text-body: 1.05rem;
+  --radius: 4px;
+
+  margin: 2rem 0 5rem;
+  padding: 2rem 0 2.5rem;
+  border-block: 1px solid var(--rule);
+  font-family: var(--font-sans);
+}
+
+/*
+ * Side by side: the dropdown + legend span the top, then the chart and the panel
+ * start on the same line. The chart column is capped so its full height fits the
+ * screen (below the sticky top bar), and the panel takes exactly the chart's height,
+ * scrolling inside itself, so both are visible at once.
+ */
+.viz-inner {
+  --chart-aspect: 1.45; /* overwritten by app.js from the chart's viewBox */
+  --fit-height: calc(100vh - 9.5rem); /* screen minus top bar, play controls and breathing room */
+  --panel-w: 340px;
+
+  display: grid;
+  grid-template-columns: minmax(0, calc(var(--fit-height) * var(--chart-aspect))) var(--panel-w);
+  grid-template-areas:
+    "top top"
+    "chart panel"
+    "about about";
+  column-gap: 2rem;
+  justify-content: center;
+  width: min(80rem, calc(100% - 2.5rem));
+  margin-inline: auto;
+}
+
+.viz-top {
+  grid-area: top;
+  margin-bottom: 0.75rem;
+}
+
+.viz-inner > .chart {
+  grid-area: chart;
+  scroll-margin-top: 4rem;
+}
+
+.viz-inner > .viz-panel {
+  grid-area: panel;
+  /* Take the row height set by the chart, never stretch it. */
+  height: 0;
+  min-height: 100%;
+}
+
+@media (max-width: 980px) {
+  .viz-inner {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "top"
+      "chart"
+      "panel"
+      "about";
+    row-gap: 1.5rem;
+  }
+
+  .viz-inner > .viz-panel {
+    height: auto;
+    min-height: 0;
+    max-height: 44rem;
+  }
+}
+
+/* Timeline play button with the speed toggle under it, in the row-label column below the timeline. */
+.timeline-play {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  margin-top: 0.2rem;
+  font-family: var(--font-sans);
+}
+
+.play-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  padding: 0 0 0 0.06rem; /* optical centring for the triangle */
+  border: 0;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--bg);
+  cursor: pointer;
+}
+
+.play-btn.is-playing {
+  padding-left: 0;
+  background: var(--accent);
+}
+
+.play-btn:hover {
+  filter: brightness(1.15);
+}
+
+.speed-btn {
+  min-width: 2.6rem;
+  padding: 0.1rem 0.45rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--bg);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ink);
+  cursor: pointer;
+  font-variant-numeric: tabular-nums;
+}
+
+.speed-btn:hover {
+  border-color: var(--ink);
+}
+
+.play-btn:focus-visible,
+.speed-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Shown in the chart area until the charts start (or if they can't). */
+.chart-status {
+  margin: 0;
+  padding: 3rem 1rem;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+.chart-status.is-error {
+  padding: 1.5rem 1.25rem;
+  border: 1px solid var(--rule);
+  border-left: 4px solid var(--accent);
+  background: var(--tint);
+  color: var(--ink);
+  text-align: left;
+  line-height: 1.5;
+}
+
+/* ---------- top-left chart dropdown ---------- */
+
+.viz-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem 1rem;
+}
+
+.chart-picker {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.picker-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.chart-picker select {
+  appearance: none;
+  padding: 0.5rem 2.4rem 0.5rem 0.75rem;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--bg)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%231a1a1a' stroke-width='2'/%3E%3C/svg%3E")
+    no-repeat right 0.8rem center;
+  font-family: var(--font-sans);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.chart-picker select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.chart-method {
+  flex-basis: 100%;
+  margin: 0.5rem 0 0;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.25rem;
+  margin: 0.9rem 0 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+/* Legend entries are toggle buttons: pressed = line shown. */
+.legend-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--bg);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.legend-toggle:hover {
+  border-color: var(--ink);
+}
+
+.legend-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.legend-hidden-icon {
+  display: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.legend-toggle[aria-pressed="false"] {
+  background: var(--tint);
+  color: var(--muted);
+}
+
+.legend-toggle[aria-pressed="false"] .legend-name {
+  text-decoration: line-through;
+}
+
+.legend-toggle[aria-pressed="false"] .legend-line {
+  border-top-color: #c4c4c4 !important;
+}
+
+.legend-toggle[aria-pressed="false"] .legend-hidden-icon {
+  display: block;
+}
+
+/* Crop legend: 20 ranked buttons, smaller so they fit in a few rows (rank 1 first). */
+.chart-legend.is-crops {
+  gap: 0.35rem 0.4rem;
+}
+
+.chart-legend.is-crops .legend-toggle {
+  gap: 0.35rem;
+  padding: 0.22rem 0.55rem 0.22rem 0.3rem;
+  font-size: 0.85rem;
+}
+
+.chart-legend.is-crops .legend-line {
+  width: 1.1rem;
+}
+
+.legend-rank {
+  min-width: 1.3rem;
+  height: 1.3rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.3rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.legend-toggle[aria-pressed="false"] .legend-rank {
+  background: #b5b5b5;
+}
+
+.legend-quick {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.9rem;
+  margin: 0.15rem 0 0.4rem;
+}
+
+.legend-quick[hidden] {
+  display: none;
+}
+
+.legend-quick-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.text-btn {
+  border: 0;
+  padding: 0.15rem 0;
+  background: none;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.text-btn:hover {
+  text-decoration: underline;
+}
+
+.text-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.legend-line {
+  width: 1.5rem;
+  border-top: 2.5px solid currentColor;
+}
+
+/* ---------- chart + timeline (SVG) ---------- */
+
+.chart {
+  position: relative;
+  width: 100%;
+}
+
+.chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.chart svg:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.tick {
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  fill: var(--muted);
+}
+
+.axis-title {
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  fill: var(--ink);
+}
+
+.grid {
+  stroke: #ececec;
+  stroke-width: 1;
+}
+
+.axis {
+  stroke: #cfcfcf;
+  stroke-width: 1;
+}
+
+.series-line {
+  fill: none;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.end-label {
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  font-weight: 600;
+  fill: var(--ink);
+}
+
+.hover-line {
+  stroke: var(--muted);
+  stroke-width: 1;
+  opacity: 0.4;
+}
+
+.hover-dot {
+  stroke: var(--panel);
+  stroke-width: 2;
+}
+
+/* Scatterplot over time: light dots for every year, strong dots for the selected year. */
+.time-dot {
+  fill-opacity: 0.62;
+  pointer-events: none;
+}
+
+.time-dot.is-current {
+  fill-opacity: 1;
+  stroke: var(--bg);
+  stroke-width: 0.8;
+}
+
+.is-tracing .time-dot {
+  fill-opacity: 0.1;
+}
+
+/* Crop search / a picked crop: a pale overlay washes out every other dot; the matching dots and their
+   trend lines sit above it. */
+.search-overlay {
+  fill: var(--bg);
+  fill-opacity: 0.78;
+  pointer-events: none;
+}
+
+.is-searching .time-dot.is-match {
+  fill-opacity: 0.95;
+}
+
+.is-searching .time-dot.is-match.is-current {
+  fill-opacity: 1;
+  stroke: var(--ink);
+  stroke-width: 1;
+}
+
+.search-trace {
+  fill: none;
+  stroke-width: 2;
+  stroke-opacity: 0.95;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.crop-search {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.9rem;
+  margin-top: 0.6rem;
+  font-family: var(--font-sans);
+}
+
+.crop-search[hidden] {
+  display: none;
+}
+
+.crop-search-field {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  width: min(20rem, 100%);
+  padding: 0.3rem 0.6rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--bg);
+}
+
+.crop-search-field:focus-within {
+  border-color: var(--ink);
+}
+
+.crop-search-icon {
+  flex: none;
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+
+.crop-search-field input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font: inherit;
+  font-size: 0.95rem;
+  color: var(--ink);
+}
+
+.crop-search-note {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.stat-row.is-match {
+  background: var(--tint);
+  font-weight: 700;
+}
+
+/* Crop rows on the dot charts: click to pick the crop out on the chart. */
+.stat-row.is-pickable {
+  cursor: pointer;
+  border-radius: 3px;
+}
+
+.stat-row.is-pickable:hover {
+  background: var(--tint);
+}
+
+.stat-row.is-pickable:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.stat-row.is-pickable.is-match {
+  box-shadow: inset 3px 0 0 var(--ink);
+}
+
+.is-tracing .time-dot.is-current {
+  fill-opacity: 0.35;
+}
+
+/* Bubble charts over time: same idea, bigger marks, so lighter and with a thin outline. */
+.time-dot.is-bubble {
+  fill-opacity: 0.16;
+  stroke-opacity: 0.35;
+  stroke-width: 0.6;
+}
+
+.time-dot.is-bubble.is-current {
+  fill-opacity: 0.8;
+  stroke: var(--bg);
+  stroke-opacity: 1;
+  stroke-width: 1;
+}
+
+/* Two crops sharing a colour: the lower-ranked one gets a dashed outline. */
+.time-dot.is-bubble.is-dashed {
+  stroke-dasharray: 2 2;
+  stroke-opacity: 0.9;
+}
+
+.is-searching .time-dot.is-bubble.is-match {
+  fill-opacity: 0.55;
+  stroke-opacity: 0.9;
+}
+
+.is-searching .time-dot.is-bubble.is-match.is-current {
+  fill-opacity: 0.95;
+  stroke: var(--ink);
+}
+
+.time-dot-trace {
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.time-dot-hover {
+  stroke: var(--bg);
+  stroke-width: 1.5;
+  pointer-events: none;
+}
+
+/* Legend key for the dot charts: the country's marker shape. */
+.legend-marker {
+  display: inline-block;
+  flex: none;
+}
+
+.selected-line {
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 4;
+}
+
+.selected-handle {
+  fill: var(--ink);
+}
+
+.selected-handle-text {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 700;
+  fill: var(--panel);
+}
+
+/* Timeline rows: one per country. */
+.row-band {
+  fill: var(--tint);
+}
+
+.row-guide {
+  stroke: #e4e4e1;
+  stroke-width: 1;
+}
+
+.row-label {
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  font-weight: 400;
+  fill: var(--muted);
+}
+
+.row-label.is-focus {
+  font-weight: 700;
+  fill: var(--ink);
+}
+
+.row-band.is-focus {
+  fill: #ebebe7;
+}
+
+.event-mark {
+  opacity: 0.45;
+  transition: opacity 120ms;
+}
+
+.event-mark.is-active {
+  opacity: 1;
+}
+
+circle.event-mark {
+  stroke: var(--panel);
+  stroke-width: 2;
+}
+
+/* Years past the data: the dotted line stops at the edge of this shade. */
+.no-data-zone {
+  fill: #ffffff;
+  opacity: 0.6;
+}
+
+.no-data-label {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  fill: var(--muted);
+}
+
+/* A country hidden in the legend: its timeline row goes grey. */
+line.event-mark.is-muted {
+  stroke: #cdcdcd;
+}
+
+circle.event-mark.is-muted {
+  fill: #cdcdcd;
+}
+
+.event-mark.is-muted,
+.event-mark.is-muted.is-active {
+  opacity: 0.8;
+}
+
+.row-label.is-muted {
+  fill: #9a9a9a;
+}
+
+.row-hidden-icon {
+  fill: none;
+  stroke: #9a9a9a;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+
+/* ---------- hover popup ---------- */
+
+.line-tip {
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+  min-width: 12rem;
+  max-width: 20rem;
+  padding: 0.55rem 0.75rem 0.6rem;
+  border-radius: var(--radius);
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  font-family: var(--font-sans);
+}
+
+.line-tip[hidden] {
+  display: none;
+}
+
+.line-tip-year {
+  margin-bottom: 0.3rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.line-tip-row {
+  display: grid;
+  grid-template-columns: 1.2rem 3.6rem auto;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.line-key {
+  border-top: 2.5px solid;
+}
+
+/* Many lines: two columns that read top to bottom, so rank order runs down the first column. */
+.line-tip.is-dense {
+  max-width: none;
+}
+
+.line-tip.is-dense .line-tip-rows {
+  columns: 2;
+  column-gap: 1.1rem;
+}
+
+.line-tip.is-dense .line-tip-row {
+  break-inside: avoid;
+  grid-template-columns: 1rem 2.8rem auto;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.line-tip-value {
+  font-weight: 700;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.line-tip-label {
+  color: var(--muted);
+}
+
+.event-tip-title {
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.event-tip-text {
+  margin-top: 0.25rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+/* ---------- Most harvested crops (stacked bars + timeline-only strip) ---------- */
+
+.bar-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-self: flex-end;
+}
+
+.bar-controls[hidden] {
+  display: none;
+}
+
+.seg {
+  display: inline-flex;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.seg-btn {
+  border: 0;
+  padding: 0.45rem 0.8rem;
+  background: var(--bg);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.seg-btn + .seg-btn {
+  border-left: 1px solid var(--rule);
+}
+
+.seg-btn:hover {
+  background: var(--tint);
+}
+
+.seg-btn[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 700;
+}
+
+.seg-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.bar-chart,
+.timeline-strip {
+  position: relative;
+}
+
+.bar-chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.timeline-strip {
+  margin-top: 0.25rem;
+  border-top: 1px solid var(--rule);
+}
+
+.stack-segment {
+  cursor: pointer;
+  stroke: var(--panel);
+  stroke-width: 1;
+}
+
+.stack-segment-label {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.bar-country {
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  font-weight: 700;
+  fill: var(--ink);
+}
+
+.bar-share {
+  font-size: 0.85rem;
+  font-weight: 400;
+  fill: var(--muted);
+}
+
+.bar-empty {
+  font-family: var(--font-sans);
+  font-size: 1.1rem;
+  fill: var(--muted);
+}
+
+/* Legend hover: fade every block except the chosen crop. */
+.is-highlighting [data-crop] {
+  opacity: 0.15;
+  transition: opacity 120ms;
+}
+
+.is-highlighting [data-crop].is-active {
+  opacity: 1;
+}
+
+.is-highlighting [data-flow] {
+  opacity: 0.15;
+  transition: opacity 120ms;
+}
+
+.is-highlighting [data-flow].is-active {
+  opacity: 1;
+}
+
+/* Bubble charts: translucent bubbles with a surface ring so overlaps stay readable. */
+.bubble {
+  fill-opacity: 0.72;
+  stroke-width: 1.5;
+  stroke: var(--panel);
+  cursor: pointer;
+  transition: fill-opacity 120ms;
+}
+
+.bubble:hover {
+  fill-opacity: 0.95;
+}
+
+/* Shares its colour with a higher-ranked crop: lighter fill, dashed outline in the colour. */
+.bubble.is-dashed {
+  fill-opacity: 0.28;
+  stroke: currentColor;
+  stroke-dasharray: 4 3;
+}
+
+/* No exports that year: a small hollow dot. */
+.bubble.is-zero {
+  fill-opacity: 0;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+
+.bubble-label {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 700;
+  fill: var(--ink);
+  paint-order: stroke fill;
+  stroke: var(--panel);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+/* Legend / panel key for bubbles: a filled dot, or a dashed ring for a shared colour. */
+.legend-dot {
+  width: 0.8rem;
+  height: 0.8rem;
+  flex: none;
+  border-radius: 50%;
+  background: var(--dot);
+  border: 2px solid var(--dot);
+}
+
+.legend-dot.is-dashed {
+  background: color-mix(in srgb, var(--dot) 28%, transparent);
+  border-style: dashed;
+}
+
+.legend-toggle[aria-pressed="false"] .legend-dot {
+  filter: grayscale(1);
+  opacity: 0.35;
+}
+
+/* Radar charts: three side by side above the timeline strip. */
+.radar-title {
+  font-family: var(--font-sans);
+  font-size: 1.05rem;
+  font-weight: 700;
+  fill: var(--muted);
+}
+
+.radar.is-focus .radar-title {
+  fill: var(--ink);
+}
+
+.radar-ring {
+  fill: none;
+  stroke: #e6e6e3;
+  stroke-width: 1;
+}
+
+.radar-ring.is-outer {
+  stroke: #cfcfcf;
+}
+
+.radar-spoke {
+  stroke: #e6e6e3;
+  stroke-width: 1;
+}
+
+.radar-axis {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  fill: var(--muted);
+}
+
+.radar-scale {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  fill: var(--muted);
+}
+
+/* 1990: dashed outline in ink, no fill. Selected year: country colour, translucent fill. */
+.radar-base {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.25;
+  stroke-dasharray: 4 3;
+  opacity: 0.55;
+}
+
+.radar-shape {
+  fill-opacity: 0.22;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.radar-dot {
+  stroke: var(--panel);
+  stroke-width: 1.5;
+  pointer-events: none;
+}
+
+/* Hovering anywhere over a radar shows all five values; the hovered shape firms up. */
+.radar-hit {
+  cursor: pointer;
+}
+
+.radar.is-hovered .radar-shape {
+  fill-opacity: 0.38;
+  stroke-width: 2.5;
+}
+
+.radar.is-hovered .radar-title {
+  fill: var(--ink);
+}
+
+.line-tip.radar-tip,
+.crop-list-tip.radar-tip {
+  min-width: 17rem;
+  max-width: none;
+}
+
+.radar-tip-grid {
+  display: grid;
+  grid-template-columns: auto auto auto;
+  column-gap: 0.9rem;
+  row-gap: 0.15rem;
+  align-items: baseline;
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+
+.radar-tip-grid.is-single {
+  grid-template-columns: auto auto;
+}
+
+.radar-tip-head {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--muted);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.radar-tip-name {
+  color: var(--ink);
+}
+
+.radar-tip-value {
+  font-weight: 700;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.radar-tip-then {
+  color: var(--muted);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.legend-shape {
+  width: 1.1rem;
+  height: 0.8rem;
+  flex: none;
+  background: color-mix(in srgb, var(--ink) 18%, transparent);
+  border: 2px solid var(--ink);
+  border-radius: 2px;
+}
+
+.legend-shape.is-base {
+  background: none;
+  border-style: dashed;
+  opacity: 0.6;
+}
+
+.stat-row.radar-row {
+  grid-template-columns: minmax(0, 1fr) auto 6rem;
+  gap: 0.6rem;
+}
+
+.stat-then {
+  font-size: 0.85rem;
+  color: var(--muted);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Scatterplot: country-shaped points with a surface ring; hover picks out one crop everywhere. */
+.scatter-point {
+  stroke: var(--panel);
+  stroke-width: 1.5;
+  fill-opacity: 0.85;
+  cursor: pointer;
+  transition: opacity 120ms;
+}
+
+.is-highlighting .scatter-point {
+  opacity: 0.15;
+}
+
+.is-highlighting .scatter-point.is-active {
+  opacity: 1;
+  stroke: var(--ink);
+}
+
+.iso-yield {
+  stroke: #d9d9d6;
+  stroke-width: 1;
+  stroke-dasharray: 2 4;
+}
+
+.iso-yield-label {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  fill: var(--muted);
+}
+
+.marker-icon {
+  flex: none;
+  overflow: visible;
+}
+
+.legend-toggle[aria-pressed="false"] .marker-icon {
+  filter: grayscale(1);
+  opacity: 0.35;
+}
+
+.scatter-tip-grid {
+  display: grid;
+  grid-template-columns: auto auto auto auto;
+  column-gap: 0.8rem;
+  row-gap: 0.15rem;
+  align-items: center;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.scatter-tip-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.scatter-tip-name.is-focus {
+  font-weight: 700;
+}
+
+/* Crop buttons under the country buttons: small chips; off = struck through. */
+.crop-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.75rem;
+  margin: 0.1rem 0 0.5rem;
+}
+
+.crop-chips[hidden] {
+  display: none;
+}
+
+.crop-chips-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.crop-chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.crop-chip {
+  padding: 0.15rem 0.55rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--bg);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.crop-chip:hover {
+  border-color: var(--ink);
+}
+
+.crop-chip[aria-pressed="false"] {
+  background: var(--tint);
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.crop-chip:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Less common crops stay folded away until "+N more" is clicked. */
+.crop-chips:not(.is-expanded) .crop-chip.is-extra {
+  display: none;
+}
+
+.crop-chip.crop-more {
+  border-style: dashed;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.crop-chip.crop-more[aria-pressed] {
+  text-decoration: none;
+}
+
+.crop-chips .series-quick {
+  display: flex;
+  gap: 0.9rem;
+}
+
+/* Food crops (India): totals above bars, crop sub-headings in the panel list, popup note. */
+.bar-value {
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 700;
+  fill: var(--ink);
+}
+
+.stat-group {
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.stat-group:first-child {
+  margin-top: 0;
+}
+
+.crop-list-note {
+  margin: 0.45rem 0 0;
+  font-size: 0.8rem;
+  line-height: 1.35;
+  color: var(--muted);
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.2rem 0.1rem;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  cursor: default;
+}
+
+.legend-item:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.legend-swatch {
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 2px;
+  flex: none;
+}
+
+.legend-note {
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+/* Bar hover popup: the bar's ranked list, hovered crop in bold. */
+.crop-list-tip {
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+  min-width: 14rem;
+  max-width: 19rem;
+  padding: 0.55rem 0.75rem 0.6rem;
+  border-radius: var(--radius);
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  font-family: var(--font-sans);
+}
+
+.crop-list-tip[hidden] {
+  display: none;
+}
+
+.crop-list-country {
+  margin-bottom: 0.2rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.crop-list-featured {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.65rem;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.crop-list-featured .name {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.crop-list-swatch {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 2px;
+  flex: none;
+}
+
+.crop-list-divider {
+  height: 1px;
+  margin: 0.45rem 0 0.4rem;
+  background: var(--rule);
+  border: 0;
+}
+
+.crop-list-rest {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.crop-list-rest li {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+/* Sub-rows (export parts) sit indented under their total. */
+.crop-list-rest li.is-sub {
+  padding-left: 1rem;
+  font-size: 0.86rem;
+}
+
+.crop-list-rest li.is-hovered {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.crop-list-rest .val {
+  font-variant-numeric: tabular-nums;
+  flex: none;
+}
+
+/* ---------- about this chart (below chart + panel) ---------- */
+
+.chart-about {
+  grid-area: about;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule);
+}
+
+.chart-about-kicker {
+  margin: 0 0 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.chart-about-title {
+  margin: 0 0 1.25rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.25rem, 2.4vw, 1.5rem);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+/* Reading order, most important first: a larger lead, then one row per section
+   (heading on the left, text on the right), ending with a small, muted caveat. */
+.chart-about-body {
+  max-width: 54rem;
+}
+
+.chart-about-lead {
+  margin: 0 0 1.5rem;
+  max-width: 44rem;
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.chart-about-row {
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 1fr);
+  gap: 0.4rem 2rem;
+  padding: 1.1rem 0;
+  border-top: 1px solid var(--rule);
+}
+
+.chart-about-heading {
+  margin: 0.2rem 0 0;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.chart-about-text p {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--ink);
+}
+
+.about-steps {
+  margin: 0.5rem 0 0;
+  padding-left: 1.5rem;
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--ink);
+}
+
+.about-steps li + li {
+  margin-top: 0.2rem;
+}
+
+.about-steps li::marker {
+  font-family: var(--font-sans);
+  font-weight: 700;
+}
+
+.chart-about-text .about-note {
+  margin-top: 0.75rem;
+  padding: 0.7rem 0.9rem;
+  background: var(--tint);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+@media (max-width: 640px) {
+  .chart-about-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- right panel ---------- */
+
+.viz-panel {
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--ink);
+  background: var(--bg);
+  overflow: auto;
+}
+
+.panel-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  background: var(--bg);
+  border-bottom: 1px solid var(--rule);
+}
+
+.country-switch {
+  display: inline-flex;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.country-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border: 0;
+  padding: 0.4rem 0.6rem;
+  background: transparent;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.country-btn + .country-btn {
+  border-left: 1px solid var(--rule);
+}
+
+.country-btn:hover {
+  background: var(--tint);
+}
+
+.country-btn[aria-selected="true"] {
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 700;
+}
+
+.country-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.country-btn .swatch {
+  width: 0.65rem;
+  height: 0.65rem;
+}
+
+.country-switch[hidden],
+.panel-country[hidden],
+.panel-value[hidden],
+.stat-list[hidden] {
+  display: none;
+}
+
+/* Single-country charts show the country's name instead of the switch. */
+.panel-country {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.panel-country .swatch {
+  width: 0.75rem;
+  height: 0.75rem;
+}
+
+/* Crop charts: one row per visible crop - rank, line key, name, value. */
+.stat-list {
+  display: grid;
+  gap: 0.2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stat-row {
+  display: grid;
+  grid-template-columns: 1.4rem 1.1rem 1fr auto;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.stat-row .legend-line {
+  width: 1.1rem;
+}
+
+.stat-rank {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--muted);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-value {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.panel-year {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 1.9rem;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.panel-body > section {
+  padding: 1rem;
+}
+
+.panel-body > section + section {
+  border-top: 1px solid var(--rule);
+}
+
+.panel-label {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.panel-value {
+  margin: 0;
+  font-size: 2.2rem;
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.panel-empty,
+.panel-about {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+#panel-events {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.event-card {
+  padding: 0.6rem 0.8rem 0.7rem;
+  border-left: 4px solid;
+  background: var(--tint);
+}
+
+.event-years {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.event-title {
+  margin: 0.15rem 0 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.event-text {
+  margin: 0.3rem 0 0;
+  font-size: 0.98rem;
+  line-height: 1.45;
+}
+
+.event-details {
+  margin: 0.5rem 0 0;
+}
+
+/* "What followed": the figures from the report's text for this event. */
+.event-numbers {
+  margin-top: 0.6rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--rule);
+}
+
+.event-numbers-label {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.event-numbers ul {
+  margin: 0.25rem 0 0;
+  padding-left: 1.1rem;
+}
+
+.event-numbers li {
+  margin-top: 0.25rem;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.event-details dt {
+  margin-top: 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.event-details dd {
+  margin: 0.1rem 0 0;
+  font-size: 0.98rem;
+  line-height: 1.45;
+}

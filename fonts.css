@@ -1,0 +1,31 @@
+/*
+ * Typography for the final story (FINAL 1). Both pages link this file first.
+ *   Serif (headlines, body prose): Merriweather
+ *   Sans  (UI, labels, charts, data): Source Sans Pro
+ * Kept inside FINAL 1 so the folder works on its own, without the older shared/ folder.
+ */
+@import url("https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&family=Source+Sans+Pro:ital,wght@0,400;0,600;0,700;1,400&display=swap");
+
+:root {
+  --font-serif: "Merriweather", Georgia, serif;
+  --font-sans: "Source Sans Pro", "Segoe UI", sans-serif;
+}
+
+body {
+  font-family: var(--font-sans);
+}
+
+/* Form controls don't inherit font by default. */
+button,
+input,
+select,
+textarea,
+output {
+  font-family: inherit;
+}
+
+h1,
+.prose,
+.deck {
+  font-family: var(--font-serif);
+}
