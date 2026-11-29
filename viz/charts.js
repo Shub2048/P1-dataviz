@@ -35,6 +35,86 @@ function amount(unit) {
 }
 
 /**
+ * "Nitrogen on cropland": three-country line chart from data/nitrogen.json (FAOSTAT cropland nutrient
+ * budget, kg of nitrogen per hectare of cropland, 1961–2023). `views` switch the measure; app.js adds up
+ * each view's `add` items and takes away its `minus` items.
+ */
+const NITROGEN_ADDED = ["Mineral fertilizers", "Manure applied", "Biological fixation", "Atmospheric deposition", "Seed"];
+const NITROGEN_REMOVED = ["Crop harvest removal", "Crop residue removal"];
+const kgN = (v, { axis } = {}) => (axis ? String(Math.round(v)) : `${v.toFixed(1)} kg/ha`);
+export const NITROGEN_CHART = {
+  id: "nitrogen",
+  label: "Nitrogen on cropland (fertilizer use)",
+  format: kgN,
+  views: [
+    {
+      key: "mineral",
+      button: "Mineral fertilizer",
+      add: ["Mineral fertilizers"],
+      yTitle: "kg of nitrogen per hectare of cropland",
+      method: "Nitrogen applied as mineral (chemical) fertilizer, kg per hectare of cropland",
+      statLabel: "mineral fertilizer nitrogen",
+    },
+    {
+      key: "added",
+      button: "All nitrogen added",
+      add: NITROGEN_ADDED,
+      yTitle: "kg of nitrogen per hectare of cropland",
+      method: "All nitrogen added to cropland: fertilizer, manure, fixation by crops, rain and dust, seed (kg/ha)",
+      statLabel: "nitrogen added, all sources",
+    },
+    {
+      key: "surplus",
+      button: "Left in the soil",
+      add: NITROGEN_ADDED,
+      minus: NITROGEN_REMOVED,
+      yTitle: "kg of nitrogen per hectare of cropland",
+      method: "Nitrogen added minus what harvests and crop residues take away: the surplus left in the soil (kg/ha)",
+      statLabel: "nitrogen left in the soil",
+    },
+  ],
+  about: [
+    {
+      lead: true,
+      heading: "What it measures",
+      html: `How much nitrogen goes onto each hectare of farmland in a year. Nitrogen is the nutrient crops
+        need most, and <strong>mineral fertilizer</strong> such as urea is the main way farmers add it. The
+        switch also shows all the nitrogen added from every source, and how much is
+        <strong>left in the soil</strong> after the harvest.`,
+    },
+    {
+      heading: "How to read it",
+      html: `Each line is kilograms of nitrogen per hectare of cropland, so countries of very different
+        sizes compare directly. In 1961 all three used almost no fertilizer: ${n("1.6 kg")} per hectare in
+        India and Brazil, ${n("6.8")} in China. By 2023 India used ${n("109 kg")} and Brazil
+        ${n("87")}. China peaked at ${n("232 kg")} in 2013 and has since cut back to ${n("199")}, after
+        its 2015 plan for zero growth in fertilizer use.`,
+    },
+    {
+      heading: "Where the nitrogen comes from",
+      html: `Besides fertilizer, nitrogen comes from manure, from crops like soybeans and beans whose roots
+        pull it out of the air (fixation), from rain and dust, and from seed. Brazil adds much of its
+        nitrogen through fixation: ${n("191 kg")} per hectare in 2023, more than twice its fertilizer,
+        thanks to its soybeans. The panel shows the full breakdown for the selected country and year.`,
+    },
+    {
+      heading: "Left in the soil",
+      html: `This view takes away what the harvest and crop residues carry off. What remains is a surplus:
+        some stays in the soil, but much washes into rivers and groundwater or escapes into the air, where
+        it pollutes water and adds to climate change. A small surplus keeps soils fertile; a large one
+        means fertilizer is being wasted.`,
+    },
+    {
+      caveat: true,
+      heading: "What it doesn’t show",
+      html: `These are national averages from FAOSTAT’s cropland nutrient budget. Use varies hugely between
+        regions and crops: irrigated rice and wheat fields in north-west India get far more than rain-fed
+        land. Phosphorus and potassium, the other main nutrients, are not shown here.`,
+    },
+  ],
+};
+
+/**
  * "Top crops": one stacked bar per country for the year on the dotted line, top 10 or top 20 crops by
  * production or area harvested (data/crops-by-country.json), biggest crop at the bottom.
  * kind "bars" = no time axis: drawn above a timeline-only strip.

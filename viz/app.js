@@ -1,5 +1,5 @@
 import { mountTimelineChart, yearsLabel, isActive } from "./timeline-chart.js";
-import { CHARTS as COUNTRY_CHARTS, POINT_CHARTS, BAR_CHART, bubbleCharts } from "./charts.js";
+import { CHARTS as COUNTRY_CHARTS, POINT_CHARTS, BAR_CHART, NITROGEN_CHART, bubbleCharts } from "./charts.js";
 import { mountBarChart, topCrops as barCrops } from "./bar-chart.js";
 import { buildCropColors, cropColor } from "./colors.js";
 
@@ -59,8 +59,8 @@ function el(tag, className, text) {
   return node;
 }
 
-const [data, events, cropData, cropShares, cropColorFile, bubbleData] = await Promise.all(
-  ["./data/gpin.json", "./data/events.json", "./data/crops-by-country.json", "./data/crop-shares.json", "./data/crop-colors.json", "./data/area-yield-export.json"].map(async (url) => {
+const [data, events, cropData, cropShares, cropColorFile, bubbleData, nitrogenData] = await Promise.all(
+  ["./data/gpin.json", "./data/events.json", "./data/crops-by-country.json", "./data/crop-shares.json", "./data/crop-colors.json", "./data/area-yield-export.json", "./data/nitrogen.json"].map(async (url) => {
     const response = await fetch(url);
     if (!response.ok) throw new Error(`Failed to load ${url} (${response.status})`);
     return response.json();
@@ -97,8 +97,45 @@ for (const crops of Object.values(bubbleData.countries)) {
 }
 const bubbleRange = [bubbleData.years[0], bubbleData.years.at(-1)];
 
+// Nitrogen: align every item to the timeline (data ends in 2023).
+for (const items of Object.values(nitrogenData.countries)) {
+  for (const item of Object.keys(items)) items[item] = alignTo(nitrogenData.years, items[item]);
+}
+const viewStateOf = new Map(); // chart id -> selected view key
+/**
+ * A three-country chart with a measure switch (def.views): values, axis title, method and stat label
+ * follow the selected view. Getters keep them live when the view changes.
+ */
+function nitrogenChart(config) {
+  const view = () => config.views.find((v) => v.key === viewStateOf.get(config.id)) ?? config.views[0];
+  const sum = (country, names, i) => names.reduce((total, name) => total + (nitrogenData.countries[country]?.[name]?.[i] ?? NaN), 0);
+  return {
+    ...config,
+    kind: "countries",
+    range: [nitrogenData.years[0], nitrogenData.years.at(-1)],
+    values: (_, country) =>
+      years.map((_, i) => {
+        const v = sum(country, view().add, i) - (view().minus ? sum(country, view().minus, i) : 0);
+        return Number.isFinite(v) ? v : null;
+      }),
+    get yTitle() {
+      return view().yTitle;
+    },
+    get method() {
+      return view().method;
+    },
+    get statLabel() {
+      return view().statLabel;
+    },
+    get currentView() {
+      return view().key;
+    },
+  };
+}
+
 const CHARTS = [
   ...COUNTRY_CHARTS.map((c) => ({ ...c, kind: "countries" })),
+  nitrogenChart(NITROGEN_CHART),
   { ...BAR_CHART, range: [cropData.yearMin, cropData.yearMax] },
   ...POINT_CHARTS.map((c) => ({ ...c, range: [cropData.yearMin, cropData.yearMax] })),
   ...bubbleCharts(
@@ -330,7 +367,7 @@ function seriesFor(def) {
 
 const select = $("#chart-select");
 const groups = [
-  ["Production per person", CHARTS.filter((c) => c.kind === "countries")],
+  ["Brazil, China and India over time", CHARTS.filter((c) => c.kind === "countries")],
   ["Crops, 1961–2024", CHARTS.filter((c) => c.kind === "bars" || c.kind === "points")],
 ];
 for (const [label, list] of groups) {
@@ -411,6 +448,7 @@ function mountChart() {
   });
   chart.setFocusRow(panelCountry());
   applyHidden();
+  renderViewControls(def);
   $("#bar-controls").hidden = def.kind !== "bars";
   $("#bubble-controls").hidden = def.kind !== "bubbles";
   for (const b of document.querySelectorAll("#bubble-controls button")) b.setAttribute("aria-pressed", String(b.dataset.bubbleCountry === def.country));
@@ -424,6 +462,34 @@ function mountChart() {
   const height = boxes.reduce((sum, b) => sum + b.height, 0);
   $(".viz-inner").style.setProperty("--chart-aspect", String(width / height));
 }
+
+// ---------- charts with a measure switch (def.views), e.g. nitrogen ----------
+
+function renderViewControls(def) {
+  const box = $("#view-controls");
+  box.hidden = !def.views;
+  if (!def.views) return;
+  const group = el("div", "seg");
+  group.setAttribute("role", "group");
+  group.setAttribute("aria-label", "Measure");
+  for (const view of def.views) {
+    const button = el("button", "seg-btn", view.button);
+    button.type = "button";
+    button.dataset.view = view.key;
+    button.setAttribute("aria-pressed", String(view.key === def.currentView));
+    group.append(button);
+  }
+  box.replaceChildren(group);
+}
+
+$("#view-controls").addEventListener("click", (event) => {
+  const button = event.target.closest("button[data-view]");
+  const def = state.chart;
+  if (!button || !def.views || def.currentView === button.dataset.view) return;
+  viewStateOf.set(def.id, button.dataset.view);
+  mountChart(); // redraws the lines for the new measure, keeping the year
+  renderPanel();
+});
 
 // ---------- Top crops bar chart: bars, crop key, measure and top-N switches ----------
 
@@ -682,6 +748,28 @@ function renderPanel() {
     statList.hidden = true;
     $("#panel-stat-value").textContent = v == null ? "–" : def.format(v);
     $("#panel-stat-note").textContent = v == null ? `No data for ${year} yet.` : "";
+    // Nitrogen: where this country's nitrogen came from and went that year.
+    const items = def.id === "nitrogen" ? nitrogenData.countries[country] : null;
+    if (items && v != null) {
+      const groups = [
+        ["Added", [["Mineral fertilizers", "Mineral fertilizer"], ["Manure applied", "Manure"], ["Biological fixation", "Fixed by crops from the air"], ["Atmospheric deposition", "Rain and dust"], ["Seed", "Seed"]]],
+        ["Taken away by crops", [["Crop harvest removal", "Harvest"], ["Crop residue removal", "Crop residues"]]],
+        ["Lost from the surplus", [["Leaching", "Washed into water"], ["Volatilisation", "Escaped into the air"]]],
+      ];
+      const rows = [];
+      for (const [heading, list] of groups) {
+        rows.push(el("li", "stat-group", heading));
+        for (const [item, label] of list) {
+          const value = items[item]?.[i];
+          const row = el("li", "stat-row");
+          // Empty rank and key columns keep the name and value in the panel's usual columns.
+          row.append(el("span", "stat-rank", ""), el("span"), el("span", "stat-name", label), el("span", "stat-value", value == null ? "–" : def.format(value)));
+          rows.push(row);
+        }
+      }
+      statList.replaceChildren(...rows);
+      statList.hidden = false;
+    }
   }
 
   // Events the dotted line crosses in this country's row.
@@ -702,7 +790,14 @@ function renderPanel() {
       if (e.numbers?.length) {
         const box = el("div", "event-numbers");
         const ul = el("ul");
-        for (const line of e.numbers) ul.append(el("li", null, line));
+        // "Cotton output: 4.6 (2002) → 7.3 Mt (2003), +59%": the measure in bold, then its figures.
+        for (const line of e.numbers) {
+          const li = el("li");
+          const cut = line.indexOf(": ");
+          if (cut > 0 && cut < 60) li.append(el("strong", null, line.slice(0, cut + 1)), ` ${line.slice(cut + 2)}`);
+          else li.textContent = line;
+          ul.append(li);
+        }
         box.append(el("p", "event-numbers-label", "What followed"), ul);
         card.append(box);
       }

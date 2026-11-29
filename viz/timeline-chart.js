@@ -490,6 +490,23 @@ export function mountTimelineChart(root, opts) {
   }
 
   /** Dot mode: one dot's label, year and value; its whole trace (same crop and country) is picked out. */
+  // Hovering a dot: the same pale overlay as a search, with the hovered crop's dots raised above it
+  // (and a searched crop's, if any). Moving off puts the hovered dots back underneath.
+  let hoverRaised = [];
+  function raiseHover(traceNodes) {
+    if (matchTraces) raiseMatches();
+    else lines.append(overlay);
+    for (const d of traceNodes) lines.appendChild(d.node);
+    hoverRaised = traceNodes;
+  }
+  function dropHover() {
+    if (overlay.parentNode === lines) {
+      for (const d of hoverRaised) if (!d.node.classList.contains("is-match")) lines.insertBefore(d.node, overlay);
+    }
+    hoverRaised = [];
+    if (!matchTraces) overlay.remove();
+  }
+
   function pointTip(point) {
     dots.replaceChildren();
     const trace = pointNodes.filter((d) => d.point.trace === point.trace).sort((a, b) => a.point.index - b.point.index);
@@ -507,6 +524,7 @@ export function mountTimelineChart(root, opts) {
     ring.setAttribute("fill", point.color);
     dots.appendChild(ring);
     plot.classList.add("is-tracing");
+    raiseHover(trace);
     tip.replaceChildren(
       el("div", "line-tip-year", `${point.sub} · ${years[point.index]}`),
       el("div", "event-tip-title", point.label),
@@ -535,6 +553,7 @@ export function mountTimelineChart(root, opts) {
   function showHover(state) {
     hoverState = state;
     plot.classList.remove("is-tracing");
+    if (pointMode) dropHover();
     if (state.point) {
       hover.setAttribute("visibility", "visible");
       hoverLine.setAttribute("visibility", "hidden");
@@ -561,6 +580,7 @@ export function mountTimelineChart(root, opts) {
   function hideHover() {
     hoverState = null;
     plot.classList.remove("is-tracing");
+    if (pointMode) dropHover();
     hover.setAttribute("visibility", "hidden");
     tip.hidden = true;
   }

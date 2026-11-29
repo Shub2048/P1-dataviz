@@ -7,7 +7,9 @@
         "title":  "Still relying on US wheat aid",
         "description":  "Food production was still not keeping up with a fast-growing population, so India kept relying on wheat sent from the US under PL-480. Wars with China (1962) and Pakistan (1965) also pulled govt. money toward defense.",
         "numbers":  [
-
+                        "Production index: 22.0 (1961) → 22.8 (1964)",
+                        "Wheat imports: 3.1 (1961) → 5.6 Mt (1964)",
+                        "Per-capita index: 65.5 (1961) → 59.0 (1965)"
                     ]
     },
     {
@@ -27,9 +29,12 @@
         "end":  1966,
         "label":  "1965–66",
         "title":  "Two failed monsoons",
-        "description":  "Two monsoons failed one after the other. The US sent shipments month by month and used them to pressure India on foreign policy, which many Indians found humiliating, and parts of Bihar faced near-famine conditions. Food self-sufficiency became a national priority.",
+        "description":  "Two monsoons failed one after the other. Rice output fell 23% between 1964 and 1966, and India imported about 10 million tonnes of grain in 1966, most of it US wheat. The US sent shipments month by month and used them to pressure India on foreign policy, which many Indians found humiliating, and parts of Bihar faced near-famine conditions. Food self-sufficiency became a national priority.",
         "numbers":  [
-                        "Rice output fell 23% between 1964 and 1966, and India imported about 10 million tonnes of grain in 1966, most of it US wheat."
+                        "Rice output: 59.0 (1964) → 45.7 Mt (1966), −23%",
+                        "Production index: 22.8 (1964) → 21.6 (1966), −5%",
+                        "Wheat imports: 7.8 Mt (1966, peak)",
+                        "Per-capita index: 57.4 (1966, lowest)"
                     ]
     },
     {
@@ -38,9 +43,14 @@
         "end":  1972,
         "label":  "1966–72",
         "title":  "The Green Revolution",
-        "description":  "The Green Revolution: the govt. brought in short, high-yielding wheat seeds developed in Mexico by Norman Borlaug, and later rice seeds, and backed them with cheap fertilizer, irrigation, loans and guaranteed minimum support prices (MSP). It worked best in Punjab, Haryana and western Uttar Pradesh, where farmers had canal or well water. However, farmers without irrigation or money for inputs, and most landless workers, gained far less.",
+        "description":  "The Green Revolution: the govt. brought in short, high-yielding wheat seeds developed in Mexico by Norman Borlaug, and later rice seeds, and backed them with cheap fertilizer, irrigation, loans and guaranteed minimum support prices (MSP). It worked best in Punjab, Haryana and western Uttar Pradesh, where farmers had canal or well water. Wheat output rose 154% in six years (10.4 to 26.4 million tonnes), yields rose 67%, and wheat imports fell from 7.8 million tonnes to just 0.36 million tonnes. However, farmers without irrigation or money for inputs, and most landless workers, gained far less.",
         "numbers":  [
-                        "Wheat output rose 154% in six years (10.4 to 26.4 million tonnes), yields rose 67%, and wheat imports fell from 7.8 million tonnes to just 0.36 million tonnes."
+                        "Wheat output: 10.4 (1966) → 16.5 (1968) → 26.4 Mt (1972), +154%",
+                        "Wheat yield: 827 → 1,103 (1968) → 1,380 kg/ha (1972)",
+                        "Wheat imports: 7.8 (1966) → 0.36 Mt (1972)",
+                        "Wheat area: 12.6 → 19.1 Mha (1966–72)",
+                        "Nitrogen/ha: 4.4 (1966) → 15.4 kg (1977)",
+                        "Irrigated land: 28.1 (1966) → 40.8 Mha (1980)"
                     ]
     },
     {
@@ -51,7 +61,8 @@
         "title":  "Banks nationalized",
         "description":  "The govt. nationalized the major banks, partly so that more loans would reach farmers and villages instead of only big businesses.",
         "numbers":  [
-
+                        "Nitrogen/ha: 7.6 (1970) → 19.3 kg (1980)",
+                        "Irrigated land: 31.5 (1970) → 40.8 Mha (1980)"
                     ]
     },
     {
@@ -60,9 +71,10 @@
         "end":  1970,
         "label":  "1970",
         "title":  "Operation Flood: the dairy cooperatives",
-        "description":  "Operation Flood began building village milk cooperatives on the Amul model, where a family with one or two buffaloes could sell milk to a cooperative that sold it in the cities. It was first funded by selling milk powder donated from Europe.",
+        "description":  "Operation Flood began building village milk cooperatives on the Amul model, where a family with one or two buffaloes could sell milk to a cooperative that sold it in the cities. It was first funded by selling milk powder donated from Europe. Over the following decades India became the world’s largest milk producer (the “White Revolution”), the value of its milk grew about 11 times, and dairy became a major source of income, especially for rural women.",
         "numbers":  [
-                        "Over the following decades India became the world’s largest milk producer (the “White Revolution”), the value of its milk grew about 11 times, and dairy became a major source of income, especially for rural women."
+                        "Milk value: 9.8 (1970) → 14.8 (1980) → 24.8 (1990) → 112.6 bn int$ (2024)",
+                        "Milk share of farm value: 9.4% (1970) → 15.5% (2000) → 21% (2024)"
                     ]
     },
     {
@@ -71,9 +83,11 @@
         "end":  1977,
         "label":  "1973–77",
         "title":  "Oil shock and the fertilizer subsidy",
-        "description":  "The world oil price quadrupled in 1973, which made fertilizer much more expensive. To keep the Green Revolution going, in 1977 the govt. started the Retention Price Scheme, paying fertilizer factories so that farmers could buy urea cheaply. Nitrogen use doubled by 1980, but the subsidy became one of the govt.’s biggest costs. The same oil shock pushed Brazil to start making fuel from sugar cane.",
+        "description":  "The world oil price quadrupled in 1973, which made fertilizer much more expensive. To keep the Green Revolution going, in 1977 the govt. started the Retention Price Scheme, paying fertilizer factories so that farmers could buy urea cheaply. Nitrogen use doubled by 1980, but the subsidy became one of the govt.’s biggest costs. Wheat imports also jumped back to about 7 million tonnes in 1975, showing that food security was still fragile. The same oil shock pushed Brazil to start making fuel from sugar cane.",
         "numbers":  [
-                        "Wheat imports also jumped back to about 7 million tonnes in 1975, showing that food security was still fragile."
+                        "Wheat imports: 2.2 (1973) → 7.2 (1975) → 0.3 Mt (1978)",
+                        "Nitrogen/ha: 15.4 (1977) → 19.3 (1980) → 40.0 kg (1990)",
+                        "Phosphorus, potassium/ha: ~3 kg each (1980)"
                     ]
     },
     {
@@ -82,9 +96,12 @@
         "end":  1989,
         "label":  "1980s",
         "title":  "Tubewells and the spread of rice",
-        "description":  "Tubewells (deep wells with electric pumps) spread quickly, helped by cheap or free electricity for farmers, and high-yielding rice spread into eastern and southern India. However, water tables began falling in the north-west, and paying for farmers’ electricity strained state budgets.",
+        "description":  "Tubewells (deep wells with electric pumps) spread quickly, helped by cheap or free electricity for farmers, and high-yielding rice spread into eastern and southern India. Rice output rose about 40% in the decade (80.3 to 111.5 million tonnes), and irrigated land grew 21%. However, water tables began falling in the north-west, and paying for farmers’ electricity strained state budgets.",
         "numbers":  [
-                        "Rice output rose about 40% in the decade (80.3 to 111.5 million tonnes), and irrigated land grew 21%."
+                        "Farm value added: −12.8% (1979 drought)",
+                        "Rice output: 80.3 → 111.5 Mt (1980–90), +39%",
+                        "Rice yield: 2,000 → 2,613 kg/ha, +31%",
+                        "Irrigated land: 40.8 → 49.5 Mha, +21%"
                     ]
     },
     {
@@ -95,7 +112,9 @@
         "title":  "Rural credit, oilseeds and the first loan waiver",
         "description":  "NABARD, a national bank for farm and rural loans, was set up (1982). A Technology Mission on Oilseeds (1986) tried to cut India’s costly edible oil imports (the “Yellow Revolution”). In 1990 the govt. announced the first nationwide farm loan waiver, cancelling many farmers’ debts, which made farmers and banks expect more waivers in the future.",
         "numbers":  [
-
+                        "Soybean output: 0.9 (1986) → 2.6 (1990) → 5.1 Mt (1995)",
+                        "Rapeseed output: 2.7 (1986) → 4.1 (1990) → 5.8 Mt (1995)",
+                        "Soybean oil imports: 0.18 (1986) → 0.03 Mt (1990)"
                     ]
     },
     {
@@ -104,10 +123,12 @@
         "end":  1992,
         "label":  "1991–92",
         "title":  "Economic reforms bypass the farm",
-        "description":  "A balance-of-payments crisis (India was running out of foreign currency) forced big economic reforms that opened up trade and industry, but farming was mostly left alone. A planned fertilizer price rise was largely rolled back after protests. In 1992 phosphate and potash fertilizers were freed from price control while urea stayed cheap, so farmers bought more urea and less of the others.",
+        "description":  "A balance-of-payments crisis (India was running out of foreign currency) forced big economic reforms that opened up trade and industry, but farming was mostly left alone. A planned fertilizer price rise was largely rolled back after protests. In 1992 phosphate and potash fertilizers were freed from price control while urea stayed cheap, so farmers bought more urea and less of the others. Potassium use fell 35% in a single year, and soils became unbalanced. From here on, industry and services grew faster than farming, and farming’s share of the economy fell from 27% in 1991 to 16% by 2023.",
         "numbers":  [
-                        "Potassium use fell 35% in a single year, and soils became unbalanced.",
-                        "From here on, industry and services grew faster than farming, and farming’s share of the economy fell from 27% in 1991 to 16% by 2023."
+                        "Potassium/ha: 6.0 (1991) → 3.9 kg (1992), −35%",
+                        "Phosphorus/ha: 8.5 (1991) → 6.8 kg (1993), −20%",
+                        "Nitrogen/ha: 42.6 (1991) → 46.4 kg (1993)",
+                        "Farming share of GDP: 27.4% (1991) → 21.1% (2000) → 16.2% (2023)"
                     ]
     },
     {
@@ -138,9 +159,12 @@
         "end":  2002,
         "label":  "2002",
         "title":  "Bt cotton and farm distress",
-        "description":  "India approved Bt cotton, its first genetically modified crop: cotton modified to produce insecticidal Cry proteins from the soil bacterium Bacillus thuringiensis, which protect it from bollworm pests. At the same time, many farmers were deep in debt for seeds and inputs, and a wave of farmer suicides drew national attention to rural distress.",
+        "description":  "India approved Bt cotton, its first genetically modified crop: cotton modified to produce insecticidal Cry proteins from the soil bacterium Bacillus thuringiensis, which protect it from bollworm pests. Cotton output rose 2.6 times and yields doubled by 2008. At the same time, many farmers were deep in debt for seeds and inputs, and a wave of farmer suicides drew national attention to rural distress.",
         "numbers":  [
-                        "Cotton output rose 2.6 times and yields doubled by 2008."
+                        "Cotton output: 4.6 (2002) → 7.3 Mt (2003), +59%",
+                        "Cotton output: 11.8 (2008) → 17.8 Mt (2010)",
+                        "Cotton yield: 597 (2002) → 1,258 (2008) → 1,618 kg/ha (2013)",
+                        "Cotton lint exports: 0.01 (2002) → 2.4 Mt (2013)"
                     ]
     },
     {
@@ -149,9 +173,9 @@
         "end":  2006,
         "label":  "2004–06",
         "title":  "The Swaminathan Commission",
-        "description":  "The National Commission on Farmers, led by M. S.",
+        "description":  "The National Commission on Farmers, led by M. S. Swaminathan, recommended that support prices be at least 50% above farmers’ costs, a demand farmers still raise today.",
         "numbers":  [
-                        "Swaminathan, recommended that support prices be at least 50% above farmers’ costs, a demand farmers still raise today."
+
                     ]
     },
     {
@@ -162,7 +186,8 @@
         "title":  "MGNREGA: a right to rural work",
         "description":  "MGNREGA promised every rural household up to 100 days of paid work a year, which raised rural wages and gave families income in bad years.",
         "numbers":  [
-
+                        "Farm workers: 231.4 (2005) → 202.0 M (2019)",
+                        "Value added per farm worker: US$1,122 → US$2,122 (2005–19)"
                     ]
     },
     {
@@ -171,9 +196,11 @@
         "end":  2008,
         "label":  "2007–08",
         "title":  "Food price spike and export bans",
-        "description":  "During a worldwide jump in food prices, India banned exports of wheat and most rice to keep food cheap at home, and China also restricted its grain exports. In 2008 India cancelled large amounts of farm debt in another loan waiver.",
+        "description":  "During a worldwide jump in food prices, India banned exports of wheat and most rice to keep food cheap at home, and China also restricted its grain exports. In 2008 India cancelled large amounts of farm debt in another loan waiver. Between 2003 and 2013 total farm output grew about 52%.",
         "numbers":  [
-                        "Between 2003 and 2013 total farm output grew about 52%."
+                        "Rice exports: 6.5 (2007) → 2.5 Mt (2008), −62%",
+                        "Farming share of central spending: 5.0% (2005) → 10.2% (2008)",
+                        "Rice exports: 5.0 (2011) → 10.5 Mt (2012), after bans eased"
                     ]
     },
     {
@@ -195,7 +222,8 @@
         "title":  "Weak monsoons, new schemes and the cash shock",
         "description":  "Weak monsoons in 2014 and 2015 hurt harvests. The govt. launched soil health cards and neem-coated urea (2015) and a new crop insurance scheme, PMFBY (2016). In late 2016 the sudden withdrawal of high-value banknotes left farmers short of cash just as they were selling crops and buying seed.",
         "numbers":  [
-
+                        "Production index: 96.1 (2013), 98.7 (2014), 98.2 (2015)",
+                        "Production index: 103.1 (2016) → 116.0 (2019)"
                     ]
     },
     {
@@ -204,9 +232,10 @@
         "end":  2019,
         "label":  "2019",
         "title":  "PM-KISAN and the WTO sugar dispute",
-        "description":  "The same year Brazil, along with Australia and Guatemala, complained at the WTO that India’s sugar subsidies were pushing down world sugar prices, and in 2021 a WTO panel ruled against India.",
+        "description":  "PM-KISAN began paying farm families ₹6,000 a year directly. The same year Brazil, along with Australia and Guatemala, complained at the WTO that India’s sugar subsidies were pushing down world sugar prices, and in 2021 a WTO panel ruled against India.",
         "numbers":  [
-                        "PM-KISAN began paying farm families ₹6,000 a year directly."
+                        "Raw sugar exports: 0.13 (2018) → 1.38 Mt (2019), 10×",
+                        "Raw sugar exports: 6.4 Mt (2022)"
                     ]
     },
     {
@@ -217,7 +246,9 @@
         "title":  "The farm laws and the protests",
         "description":  "The govt. passed three farm laws to let farmers sell outside regulated markets and to allow private contracts and storage. Many farmers, mainly from Punjab, Haryana and western Uttar Pradesh, feared this would end guaranteed prices and govt. buying, and they camped at Delhi’s borders for about a year through a winter and the pandemic. The laws were repealed in November 2021.",
         "numbers":  [
-
+                        "Farm workers: 202.0 (2019) → 219.2 M (2020), +17 M",
+                        "Value added per farm worker: US$2,122 → US$2,033",
+                        "Farm workers: 245.8 M (2023)"
                     ]
     },
     {
@@ -228,7 +259,7 @@
         "title":  "Fertilizer prices jump",
         "description":  "China restricted its fertilizer exports and the war in Ukraine pushed fertilizer prices up, which raised India’s fertilizer subsidy bill.",
         "numbers":  [
-
+                        "Nitrogen/ha: 109.3 (2020) → 104.2 kg (2021), −5%"
                     ]
     },
     {
@@ -239,7 +270,9 @@
         "title":  "Heatwave and export bans",
         "description":  "A 2022 heatwave hurt the wheat crop just as world prices were rising, so India banned exports of wheat (May 2022), broken rice (September 2022) and most non-basmati white rice (July 2023). This kept food cheap at home before national elections, but farmers lost out on higher prices, and importing countries, many of them in Africa, faced price spikes. The white rice ban was lifted in September 2024.",
         "numbers":  [
-
+                        "Wheat exports: 6.8 (2022) → 0.16 Mt (2023)",
+                        "Broken rice exports: 3.9 (2022) → 1.0 Mt (2023), −75%",
+                        "Rice exports (all forms): 22.1 (2022) → 17.7 Mt (2023), −20%"
                     ]
     },
     {
@@ -250,7 +283,8 @@
         "title":  "International Year of Millets",
         "description":  "India led the UN International Year of Millets, promoting traditional drought-hardy grains such as jowar, bajra and ragi.",
         "numbers":  [
-
+                        "Millet output: 10.2 (2018) → 12.9 Mt (2023)",
+                        "Millet area: 18.7 (1961) → 9.1 Mha (2023)"
                     ]
     },
     {
@@ -270,9 +304,10 @@
         "end":  1965,
         "label":  "1961–65",
         "title":  "Recovering from the famine",
-        "description":  "China was just coming out of the famine caused by the Great Leap Forward (1958–62), Mao’s campaign to turn China into an industrial power almost overnight. Villages had been pushed into giant communes, farmers were taken off the fields to make steel in backyard furnaces, and local officials reported fake record harvests, so the state took away grain that people needed to eat. Tens of millions of people starved. To recover, the govt. made the communes smaller so that village teams of a few dozen families ran the farming again, gave families back small private plots to grow food for themselves, reopened village markets, and bought grain from Canada and Australia.",
+        "description":  "China was just coming out of the famine caused by the Great Leap Forward (1958–62), Mao’s campaign to turn China into an industrial power almost overnight. Villages had been pushed into giant communes, farmers were taken off the fields to make steel in backyard furnaces, and local officials reported fake record harvests, so the state took away grain that people needed to eat. Tens of millions of people starved. To recover, the govt. made the communes smaller so that village teams of a few dozen families ran the farming again, gave families back small private plots to grow food for themselves, reopened village markets, and bought grain from Canada and Australia. Farm output rose 41% between 1961 and 1966, but most of that was just getting back to where things had been before the famine.",
         "numbers":  [
-                        "Farm output rose 41% between 1961 and 1966, but most of that was just getting back to where things had been before the famine."
+                        "Production index: 10.9 (1961) → 15.4 (1966), +41%",
+                        "Rice output: 53.6 → 95.4 Mt (1961–66), +78%"
                     ]
     },
     {
@@ -292,9 +327,11 @@
         "end":  1976,
         "label":  "1966–76",
         "title":  "The Cultural Revolution and “grain first”",
-        "description":  "During the Cultural Revolution, a ten-year political campaign in which Mao’s young supporters attacked teachers, officials and anyone accused of being against the revolution, farming followed the slogan “take grain as the key link”. This meant every region had to grow grain, even places better suited to cotton, fruit, fish or grazing animals. Private plots and village markets were attacked again as “capitalist”.",
+        "description":  "During the Cultural Revolution, a ten-year political campaign in which Mao’s young supporters attacked teachers, officials and anyone accused of being against the revolution, farming followed the slogan “take grain as the key link”. This meant every region had to grow grain, even places better suited to cotton, fruit, fish or grazing animals. Private plots and village markets were attacked again as “capitalist”. Grain output did grow, rice from 95 to 126 million tonnes and wheat from about 25 to 50 million tonnes, but the population grew just as fast, so the food produced per person was no higher in 1976 than in 1966, and rural incomes barely moved.",
         "numbers":  [
-                        "Grain output did grow, rice from 95 to 126 million tonnes and wheat from about 25 to 50 million tonnes, but the population grew just as fast, so the food produced per person was no higher in 1976 than in 1966, and rural incomes barely moved."
+                        "Rice: 95 → 126 Mt; wheat: 25 → 50 Mt (1966–76)",
+                        "Population: 742 → 930 M, +25%",
+                        "Per-capita index: 29.1 (1966) → 28.8 (1976)"
                     ]
     },
     {
@@ -303,9 +340,10 @@
         "end":  1979,
         "label":  "1970s",
         "title":  "Fertilizer plants and hybrid rice",
-        "description":  "China bought large fertilizer factories from abroad, mostly for urea, so farmers could use far more chemical fertilizer. Nitrogen use per hectare went up almost four times during the decade. From 1976 farmers also began planting hybrid rice, bred by the scientist Yuan Longping. Hybrid seed comes from crossing two different rice parents, and the first generation of plants gives more grain than ordinary rice, though farmers have to buy fresh seed every season.",
+        "description":  "China bought large fertilizer factories from abroad, mostly for urea, so farmers could use far more chemical fertilizer. Nitrogen use per hectare went up almost four times during the decade. From 1976 farmers also began planting hybrid rice, bred by the scientist Yuan Longping. Hybrid seed comes from crossing two different rice parents, and the first generation of plants gives more grain than ordinary rice, though farmers have to buy fresh seed every season. Rice yields rose 21% in the 1970s, and these new inputs set up the big jump that came in the 1980s.",
         "numbers":  [
-                        "Rice yields rose 21% in the 1970s, and these new inputs set up the big jump that came in the 1980s."
+                        "Nitrogen/ha: 31 (1970) → 91 (1978) → 119 kg (1980)",
+                        "Rice yield: 3,403 → 4,134 kg/ha (1970–80), +21%"
                     ]
     },
     {
@@ -314,9 +352,9 @@
         "end":  1978,
         "label":  "1978",
         "title":  "The secret pact at Xiaogang",
-        "description":  "Each family would hand over a fixed amount of grain to the state and keep whatever was left. This was against the rules at the time, so they signed a pact promising that if their leaders were jailed or punished, the rest of the village would raise their children. Their next harvest was far bigger than before. Instead of punishing them, the province’s leaders protected them and let the idea spread, and it became known as the Household Responsibility System.",
+        "description":  "In the poor village of Xiaogang in Anhui province, 18 families met in secret and agreed to split their collective land into family plots. Each family would hand over a fixed amount of grain to the state and keep whatever was left. This was against the rules at the time, so they signed a pact promising that if their leaders were jailed or punished, the rest of the village would raise their children. Their next harvest was far bigger than before. Instead of punishing them, the province’s leaders protected them and let the idea spread, and it became known as the Household Responsibility System.",
         "numbers":  [
-                        "In the poor village of Xiaogang in Anhui province, 18 families met in secret and agreed to split their collective land into family plots."
+
                     ]
     },
     {
@@ -325,12 +363,12 @@
         "end":  1984,
         "label":  "1979–84",
         "title":  "Communes broken up, families farm again",
-        "description":  "The national govt. then backed the idea. The land still belonged to the village, so families could farm it and keep the profits but could not sell it.",
+        "description":  "The national govt. then backed the idea. It raised the prices it paid farmers for grain (1979), and issued five No. 1 Documents in a row on rural reform (1982–86). The No. 1 Document is the first policy paper the central govt. puts out each year, so it shows what the govt. cares about most. The communes were broken up (1983–84), and families got 15-year contracts on their land (1984). The land still belonged to the village, so families could farm it and keep the profits but could not sell it. Because the extra harvest was now theirs, families worked harder, and farm output rose 39% in six years, output per person 27% and wheat output 63%.",
         "numbers":  [
-                        "It raised the prices it paid farmers for grain (1979), and issued five No. 1 Documents in a row on rural reform (1982–86).",
-                        "The No. 1 Document is the first policy paper the central govt. puts out each year, so it shows what the govt. cares about most.",
-                        "The communes were broken up (1983–84), and families got 15-year contracts on their land (1984).",
-                        "Because the extra harvest was now theirs, families worked harder, and farm output rose 39% in six years, output per person 27% and wheat output 63%."
+                        "Production index: 19.6 (1977) → 21.6 (1978) → 30.0 (1984)",
+                        "Per-capita index: 31.5 → 40.1 (1978–84), +27%",
+                        "Wheat: 53.8 → 87.8 Mt, +63%; cotton: 6.5 → 18.8 Mt, ~3×",
+                        "GDP per capita: US$390 → US$605, +55%"
                     ]
     },
     {
@@ -339,9 +377,11 @@
         "end":  1985,
         "label":  "1985",
         "title":  "Ending compulsory grain sales",
-        "description":  "The state stopped forcing farmers to sell it fixed amounts of grain at low prices and switched to contracts, while letting more crops be sold at market prices. Many farmers moved to crops that paid better, like cotton, vegetables and fruit, or left farming for other work.",
+        "description":  "The state stopped forcing farmers to sell it fixed amounts of grain at low prices and switched to contracts, while letting more crops be sold at market prices. Many farmers moved to crops that paid better, like cotton, vegetables and fruit, or left farming for other work. Rice output fell about 3% by 1986, and leaders began to worry that grain supplies could slip.",
         "numbers":  [
-                        "Rice output fell about 3% by 1986, and leaders began to worry that grain supplies could slip."
+                        "Rice: 178.3 (1984) → 168.6 Mt (1985), −5%",
+                        "Cotton: 18.8 → 12.4 Mt, −34%",
+                        "Sugar cane +30%, groundnuts +40% (1984–85)"
                     ]
     },
     {
@@ -350,9 +390,10 @@
         "end":  1999,
         "label":  "1980s–90s",
         "title":  "Rural factories and migration to the cities",
-        "description":  "Small factories run by towns and villages, called township and village enterprises, grew very fast and gave farmers jobs close to home. In the 1990s millions more left for factory jobs in the coastal cities. Under hukou, though, these migrant workers could not get city schooling, housing or healthcare for their families, so children were often left behind with grandparents in the village. The families who stayed on the farm paid heavy local taxes and fees.",
+        "description":  "Small factories run by towns and villages, called township and village enterprises, grew very fast and gave farmers jobs close to home. In the 1990s millions more left for factory jobs in the coastal cities. Under hukou, though, these migrant workers could not get city schooling, housing or healthcare for their families, so children were often left behind with grandparents in the village. The families who stayed on the farm paid heavy local taxes and fees. Between 1990 and 2000 the share of people living in the countryside fell from 75% to 65%, and farming’s share of the economy fell from 27% to 15%.",
         "numbers":  [
-                        "Between 1990 and 2000 the share of people living in the countryside fell from 75% to 65%, and farming’s share of the economy fell from 27% to 15%."
+                        "Rural population: 78.5% (1984) → 64.8% (2000)",
+                        "Farming share of GDP: 26.8% (1990) → 14.9% (2000)"
                     ]
     },
     {
@@ -374,7 +415,8 @@
         "title":  "The Governor’s Grain Bag",
         "description":  "Leaders still feared grain shortages, so under the Governor’s Grain Bag system each provincial governor was made personally responsible for keeping their province’s “grain bag” full, by growing enough grain, keeping stocks and holding prices steady.",
         "numbers":  [
-
+                        "Rice exports: 0.05 (1995) → 3.7 Mt (1998)",
+                        "Rice: −19%, wheat: −21% (1998–2003)"
                     ]
     },
     {
@@ -383,9 +425,9 @@
         "end":  1999,
         "label":  "1997–99",
         "title":  "Drought, floods and Grain for Green",
-        "description":  "A drought in 1997 dried up the lower Yellow River, and in 1998 the Yangtze flooded and killed thousands of people. Experts blamed years of tree cutting and soil erosion upstream, so China banned logging in natural forests and in 1999 started Grain for Green, which paid farmers in grain and cash to stop farming steep hillsides and plant trees or grass there instead. Logging towns lost their jobs, and many farmers came to depend on the payments in place of the crops they had given up.",
+        "description":  "A drought in 1997 dried up the lower Yellow River, and in 1998 the Yangtze flooded and killed thousands of people. Experts blamed years of tree cutting and soil erosion upstream, so China banned logging in natural forests and in 1999 started Grain for Green, which paid farmers in grain and cash to stop farming steep hillsides and plant trees or grass there instead. More than 28 million hectares were planted, and China’s forest area grew 27% after 2000. Logging towns lost their jobs, and many farmers came to depend on the payments in place of the crops they had given up.",
         "numbers":  [
-                        "More than 28 million hectares were planted, and China’s forest area grew 27% after 2000."
+                        "Forest: 173 (1998) → 224 Mha (2023), +29%"
                     ]
     },
     {
@@ -394,9 +436,11 @@
         "end":  2001,
         "label":  "2001",
         "title":  "Joining the WTO and importing soybeans",
-        "description":  "China joined the World Trade Organization (WTO), the body that sets the rules for trade between countries, and agreed to open its market to imported soybeans. Soybeans need a lot of land, so instead of growing more, China chose to buy them from abroad and keep its own fields for rice, wheat and maize. Most of them were crushed into cooking oil and into soymeal to feed pigs and chickens, as more Chinese families could now afford meat. Soybean farmers in the north-east could not compete with the cheaper imports. Much of the new demand was met by Brazil, and by 2013 China was Brazil’s biggest farm trading partner.",
+        "description":  "China joined the World Trade Organization (WTO), the body that sets the rules for trade between countries, and agreed to open its market to imported soybeans. Soybeans need a lot of land, so instead of growing more, China chose to buy them from abroad and keep its own fields for rice, wheat and maize. Soybean imports rose more than five times in ten years (10.4 to 54.8 million tonnes). Most of them were crushed into cooking oil and into soymeal to feed pigs and chickens, as more Chinese families could now afford meat. Soybean farmers in the north-east could not compete with the cheaper imports. Much of the new demand was met by Brazil, and by 2013 China was Brazil’s biggest farm trading partner.",
         "numbers":  [
-                        "Soybean imports rose more than five times in ten years (10.4 to 54.8 million tonnes)."
+                        "Soybean imports: 10.4 (2000) → 13.9 (2001) → 54.8 (2010) → 105 Mt (2024)",
+                        "Soybean area: 9.3 → 6.5 Mha (2000–15)",
+                        "Brazil soybean exports: 11.5 → 29.1 Mt (2000–10)"
                     ]
     },
     {
@@ -405,9 +449,11 @@
         "end":  2006,
         "label":  "2004–06",
         "title":  "Ending the farm tax, paying farmers",
-        "description":  "Incomes in the countryside had fallen far behind the cities, and farmers were protesting against local taxes and fees. So the govt. started paying farmers direct subsidies for growing grain, and set minimum purchase prices for rice (2004) and wheat (2006). These are prices at which the state promises to buy grain if market prices fall too low, much like India’s MSP. In 2006 it abolished the agricultural tax altogether, a tax on the harvest that Chinese farmers had paid in some form for over two thousand years. In just a few years the state went from taking money from farmers to paying them. During the 2007–08 world food price spike, China also restricted its grain exports, as India did.",
+        "description":  "Incomes in the countryside had fallen far behind the cities, and farmers were protesting against local taxes and fees. So the govt. started paying farmers direct subsidies for growing grain, and set minimum purchase prices for rice (2004) and wheat (2006). These are prices at which the state promises to buy grain if market prices fall too low, much like India’s MSP. In 2006 it abolished the agricultural tax altogether, a tax on the harvest that Chinese farmers had paid in some form for over two thousand years. In just a few years the state went from taking money from farmers to paying them. Maize output rose 43% and wheat 30% between 2003 and 2008. During the 2007–08 world food price spike, China also restricted its grain exports, as India did.",
         "numbers":  [
-                        "Maize output rose 43% and wheat 30% between 2003 and 2008."
+                        "Rice: 160.7 (2003) → 179.1 Mt (2004), +11%",
+                        "Maize +43%, wheat +30% (2003–08)",
+                        "Maize exports: 4.9 (2007) → 0.3 Mt (2008)"
                     ]
     },
     {
@@ -416,9 +462,9 @@
         "end":  2009,
         "label":  "2007–09",
         "title":  "The second national land survey",
-        "description":  "That was more than the old official figures, which had been too low.",
+        "description":  "The Second National Land Survey, a nationwide count of farmland using satellite images and checks on the ground, found 135.4 million hectares of cropland. That was more than the old official figures, which had been too low.",
         "numbers":  [
-                        "The Second National Land Survey, a nationwide count of farmland using satellite images and checks on the ground, found 135.4 million hectares of cropland."
+
                     ]
     },
     {
@@ -427,9 +473,10 @@
         "end":  2015,
         "label":  "2013–15",
         "title":  "Fertilizer peak and zero growth",
-        "description":  "Chinese farmers were using far more nitrogen fertilizer than their crops could take up, and use peaked in 2013. The extra fertilizer turned soils acidic, polluted rivers and lakes, and cost farmers money for nothing. In 2015 the govt. set a goal of zero growth in fertilizer and pesticide use, and scientists and local officials trained millions of small farmers to use less and to apply it at the right time.",
+        "description":  "Chinese farmers were using far more nitrogen fertilizer than their crops could take up, and use peaked in 2013. The extra fertilizer turned soils acidic, polluted rivers and lakes, and cost farmers money for nothing. In 2015 the govt. set a goal of zero growth in fertilizer and pesticide use, and scientists and local officials trained millions of small farmers to use less and to apply it at the right time. By 2023 nitrogen use per hectare was 14% lower, while farm output kept rising.",
         "numbers":  [
-                        "By 2023 nitrogen use per hectare was 14% lower, while farm output kept rising."
+                        "Nitrogen/ha: 232 (2013) → 193 (2020) → 199 kg (2023), −14%",
+                        "Production index: +19% (2013–24)"
                     ]
     },
     {
@@ -438,9 +485,11 @@
         "end":  2016,
         "label":  "2014–16",
         "title":  "Land rights split, corn stockpiles cut",
-        "description":  "The govt. split land rights into three parts: ownership (still the village’s), the contract (the family’s) and the right to farm it (whoever the family rents it to). This let families who had moved to the cities rent their land to bigger farmers without losing it. In the north-east, the govt. had been buying corn at high fixed prices for years, which built up enormous stockpiles that were costly to store, so in 2015–16 it stopped.",
+        "description":  "The govt. split land rights into three parts: ownership (still the village’s), the contract (the family’s) and the right to farm it (whoever the family rents it to). This let families who had moved to the cities rent their land to bigger farmers without losing it. In the north-east, the govt. had been buying corn at high fixed prices for years, which built up enormous stockpiles that were costly to store, so in 2015–16 it stopped. Corn prices and farmers’ incomes there fell, and corn area shrank 8% by 2020.",
         "numbers":  [
-                        "Corn prices and farmers’ incomes there fell, and corn area shrank 8% by 2020."
+                        "Maize area: 45.0 (2015) → 41.3 Mha (2020), −8%",
+                        "Farm workers: 214 → 170 M (2015–23)",
+                        "Value added per farm worker: US$4,507 → US$7,850"
                     ]
     },
     {
@@ -449,9 +498,10 @@
         "end":  2019,
         "label":  "2018–19",
         "title":  "The US–China trade war",
-        "description":  "In the US–China trade war, the two countries put tariffs (taxes on imported goods) on each other’s products, and China put tariffs on American soybeans.",
+        "description":  "In the US–China trade war, the two countries put tariffs (taxes on imported goods) on each other’s products, and China put tariffs on American soybeans. China’s soybean imports fell 8% in 2018, the first drop in 15 years, and buyers turned to Brazil, whose soybean exports jumped 23% that year.",
         "numbers":  [
-                        "China’s soybean imports fell 8% in 2018, the first drop in 15 years, and buyers turned to Brazil, whose soybean exports jumped 23% that year."
+                        "Soybean imports: 95.5 (2017) → 88.0 Mt (2018), −8%",
+                        "Brazil soybean exports: 68.2 → 83.6 Mt, +23%"
                     ]
     },
     {
@@ -460,10 +510,10 @@
         "end":  2021,
         "label":  "2018–21",
         "title":  "African swine fever",
-        "description":  "African swine fever, a virus that kills almost every pig it infects but does not harm people, spread through China’s pig farms. Many small backyard pig farmers were wiped out, and the price of pork, the main meat in Chinese meals, shot up. China bought more pork and beef from Brazil to fill the gap, and pig farming moved toward big company-run farms that could keep the virus out.",
+        "description":  "African swine fever, a virus that kills almost every pig it infects but does not harm people, spread through China’s pig farms. There was no vaccine, so infected herds had to be killed, and by late 2019 China had lost over 40% of its pigs. Many small backyard pig farmers were wiped out, and the price of pork, the main meat in Chinese meals, shot up. The value of China’s pork output fell 24% before recovering. China bought more pork and beef from Brazil to fill the gap, and pig farming moved toward big company-run farms that could keep the virus out.",
         "numbers":  [
-                        "There was no vaccine, so infected herds had to be killed, and by late 2019 China had lost over 40% of its pigs.",
-                        "The value of China’s pork output fell 24% before recovering."
+                        "Pork value: 107.2 (2018) → 81.6 bn int$ (2020), −24%",
+                        "Maize imports: 28.3 Mt (2021, record)"
                     ]
     },
     {
@@ -472,9 +522,10 @@
         "end":  2024,
         "label":  "2020–24",
         "title":  "Food security first",
-        "description":  "The pandemic, trade fights and wars made the govt. treat food as a matter of national security. It ran campaigns against wasting food (with a law in 2021), put money into breeding its own seed varieties so it would rely less on foreign seed companies, and limited fertilizer exports from late 2021 to keep prices low at home. In 2023 it allowed farmers to plant genetically modified (GM) corn and soybeans for the first time, crops changed in the lab to resist insects or weedkillers. It also passed a Food Security Law (2023, in force 2024) that requires farmland to be protected and grain stocks to be kept. India’s 2022 ban on exporting broken rice cut off a cheap animal feed China had been buying in large amounts.",
+        "description":  "The pandemic, trade fights and wars made the govt. treat food as a matter of national security. It ran campaigns against wasting food (with a law in 2021), put money into breeding its own seed varieties so it would rely less on foreign seed companies, and limited fertilizer exports from late 2021 to keep prices low at home. In 2023 it allowed farmers to plant genetically modified (GM) corn and soybeans for the first time, crops changed in the lab to resist insects or weedkillers. It also passed a Food Security Law (2023, in force 2024) that requires farmland to be protected and grain stocks to be kept. India’s 2022 ban on exporting broken rice cut off a cheap animal feed China had been buying in large amounts. China’s own soybean output rose 29% between 2018 and 2024, but it still imported about five times as much as it grew.",
         "numbers":  [
-                        "China’s own soybean output rose 29% between 2018 and 2024, but it still imported about five times as much as it grew."
+                        "Domestic soybeans: 16.0 → 20.6 Mt (2018–24), +29%",
+                        "Soybean imports: 105 Mt (2024), ~5× domestic"
                     ]
     },
     {
@@ -483,10 +534,9 @@
         "end":  2026,
         "label":  "2024–26",
         "title":  "700 million tonnes of grain",
-        "description":  "The 2026 plan aims to keep it around that level and to grow more soybeans by raising yields on existing fields rather than ploughing new land.",
+        "description":  "China’s official grain harvest passed 700 million tonnes in 2024. The 2026 plan aims to keep it around that level and to grow more soybeans by raising yields on existing fields rather than ploughing new land. Even so, in the first half of 2026 China still bought about 69.5% of all the soybeans Brazil exported.",
         "numbers":  [
-                        "China’s official grain harvest passed 700 million tonnes in 2024.",
-                        "Even so, in the first half of 2026 China still bought about 69.5% of all the soybeans Brazil exported."
+
                     ]
     },
     {
@@ -495,9 +545,10 @@
         "end":  1964,
         "label":  "1961–64",
         "title":  "Land struggles and the 1964 coup",
-        "description":  "In the poor north-east, farm workers organised into Peasant Leagues and demanded land of their own, and politics grew tense as the govt. talked about breaking up big estates. The new military govt. passed a Land Statute that promised land reform, but very little land was actually handed out, because the generals preferred to turn big estates into modern farms. Rural movements were crushed, and most rural workers stayed landless.",
+        "description":  "In the poor north-east, farm workers organised into Peasant Leagues and demanded land of their own, and politics grew tense as the govt. talked about breaking up big estates. In 1964 the army overthrew President João Goulart and went on to rule Brazil for 21 years. The new military govt. passed a Land Statute that promised land reform, but very little land was actually handed out, because the generals preferred to turn big estates into modern farms. Rural movements were crushed, and most rural workers stayed landless.",
         "numbers":  [
-                        "In 1964 the army overthrew President João Goulart and went on to rule Brazil for 21 years."
+                        "Cropland: 33.6 (1965) → 58.0 Mha (1980)",
+                        "Pasture: 125.5 (1961) → 179.2 Mha (1985)"
                     ]
     },
     {
@@ -508,7 +559,8 @@
         "title":  "Pulling out coffee trees",
         "description":  "Brazil was growing more coffee than the world could buy, which kept prices low, so the govt. paid farmers to pull out their coffee trees and plant other crops. Coffee’s farm value fell by about two-thirds between 1961 and 1970.",
         "numbers":  [
-
+                        "Coffee area: 4.4 (1961) → 2.4 Mha (1970), −45%",
+                        "Coffee value: 4.7 → 1.6 bn int$, −66%"
                     ]
     },
     {
@@ -519,7 +571,9 @@
         "title":  "Cheap credit for big farms",
         "description":  "The National Rural Credit System gave farmers cheap loans, often at interest rates lower than inflation, and guaranteed minimum prices for key crops. Most of the money went to big farms, which bought tractors and fertilizer and began planting soybeans in the south. Small farmers and sharecroppers were often pushed off the land and moved to the cities. Soybean output nearly tripled between 1965 and 1970.",
         "numbers":  [
-
+                        "Production index: 15.9 (1964) → 18.6 (1965), +17%",
+                        "Nitrogen/ha: 1.9 (1965) → 13.9 kg (1980)",
+                        "Rural population: 49.7% (1964) → 34.5% (1980)"
                     ]
     },
     {
@@ -530,7 +584,8 @@
         "title":  "US soybean ban, oil shock and Embrapa",
         "description":  "Three things happened in the same year. The US, worried about high food prices at home, briefly banned soybean exports, so Japan and Europe went looking for other suppliers. The world oil price quadrupled, and Brazil, which imported most of its oil, needed to export more to pay for it. And the govt. created Embrapa, a public research agency to breed crops and find farming methods that worked in Brazil’s tropical climate. Soybean output more than tripled between 1970 and 1973, and exports rose about six times. The same oil shock made fertilizer much more expensive in India.",
         "numbers":  [
-
+                        "Soybean output: 1.5 (1970) → 5.0 (1973) → 9.9 Mt (1975)",
+                        "Soybean exports: 0.29 (1970) → 1.79 Mt (1973)"
                     ]
     },
     {
@@ -539,10 +594,10 @@
         "end":  1975,
         "label":  "1975",
         "title":  "Proálcool and POLOCENTRO",
-        "description":  "Because oil had become so expensive, Brazil launched Proálcool (the National Alcohol Programme), which paid for turning sugar cane into ethanol, an alcohol fuel that cars can run on instead of petrol.",
+        "description":  "Because oil had become so expensive, Brazil launched Proálcool (the National Alcohol Programme), which paid for turning sugar cane into ethanol, an alcohol fuel that cars can run on instead of petrol. Cutting cane by hand was hard and badly paid work, but sugar cane output rose 2.7 times in ten years, and by the mid-1980s most new cars sold in Brazil ran on ethanol. The same year POLOCENTRO (the Cerrado development programme) began paying for farms, roads and storage across 3.7 million hectares of the Cerrado, the huge tropical grassland and scrub in central Brazil.",
         "numbers":  [
-                        "Cutting cane by hand was hard and badly paid work, but sugar cane output rose 2.7 times in ten years, and by the mid-1980s most new cars sold in Brazil ran on ethanol.",
-                        "The same year POLOCENTRO (the Cerrado development programme) began paying for farms, roads and storage across 3.7 million hectares of the Cerrado, the huge tropical grassland and scrub in central Brazil."
+                        "Sugar cane: 91.5 (1975) → 247.2 Mt (1985), 2.7×",
+                        "Sugar exports: 1.5 (1975) → 0.9 Mt (1990)"
                     ]
     },
     {
@@ -551,9 +606,9 @@
         "end":  1979,
         "label":  "1979",
         "title":  "PRODECER: Japan backs the Cerrado",
-        "description":  "Japan’s reason was simple: after the 1973 US ban, it wanted a second, reliable source of soybeans.",
+        "description":  "Japan and Brazil started PRODECER, a joint programme that lent money to farmers to settle and farm the Cerrado, and it ran for about 20 years. Japan’s reason was simple: after the 1973 US ban, it wanted a second, reliable source of soybeans.",
         "numbers":  [
-                        "Japan and Brazil started PRODECER, a joint programme that lent money to farmers to settle and farm the Cerrado, and it ran for about 20 years."
+
                     ]
     },
     {
@@ -562,9 +617,12 @@
         "end":  1989,
         "label":  "1970s–80s",
         "title":  "Farming the Cerrado",
-        "description":  "The Cerrado had mostly been used for cattle grazing, because its soil is acidic and poor. Farmers spread crushed limestone (lime) to make the soil less acidic, added phosphorus, and planted soybean varieties that Embrapa had bred to grow in the tropics. They also coated their seeds with bacteria that live on soybean roots and pull nitrogen out of the air, so they did not need to buy nitrogen fertilizer. However, Indigenous and traditional communities lost land they had lived on, and huge areas of native savanna were cleared.",
+        "description":  "The Cerrado had mostly been used for cattle grazing, because its soil is acidic and poor. Farmers spread crushed limestone (lime) to make the soil less acidic, added phosphorus, and planted soybean varieties that Embrapa had bred to grow in the tropics. They also coated their seeds with bacteria that live on soybean roots and pull nitrogen out of the air, so they did not need to buy nitrogen fertilizer. Across Brazil, soybean area grew almost seven times between 1970 and 1980, and output reached 15.2 million tonnes. However, Indigenous and traditional communities lost land they had lived on, and huge areas of native savanna were cleared.",
         "numbers":  [
-                        "Across Brazil, soybean area grew almost seven times between 1970 and 1980, and output reached 15.2 million tonnes."
+                        "Soybean area: 5.8 (1975) → 8.8 (1980) → 11.5 Mha (1990)",
+                        "Cropland: 42.2 → 58.0 Mha (1975–80)",
+                        "Nitrogen fixed by crops: 15.5 (1970) → 43.5 kg/ha (1990)",
+                        "Soybean yield: 1,699 (1975) → 1,732 kg/ha (1990), flat"
                     ]
     },
     {
@@ -573,9 +631,11 @@
         "end":  1989,
         "label":  "1980s",
         "title":  "Debt crisis, hyperinflation and the MST",
-        "description":  "In the 1970s Brazil had borrowed heavily from foreign banks. When world interest rates shot up around 1980, it could no longer keep up with the repayments, and the debt crisis began. This is called hyperinflation. The govt. could no longer afford cheap farm loans, and many farmers were left with debts they could not pay. In 1984 landless families formed the Landless Workers’ Movement (MST), which began occupying big estates that were not being farmed. Military rule ended in 1985, and the 1988 Constitution said that land must serve a “social function”. This meant the govt. could take over big estates that were left unused and give them to landless families, paying the owners compensation. Fights over land often turned violent. Soybean yields hardly changed during the decade, since farmers had to manage without subsidies.",
+        "description":  "In the 1970s Brazil had borrowed heavily from foreign banks. When world interest rates shot up around 1980, it could no longer keep up with the repayments, and the debt crisis began. Prices then started rising so fast, sometimes more than 1,000% in a year, that money lost its value within weeks. This is called hyperinflation. The govt. could no longer afford cheap farm loans, and many farmers were left with debts they could not pay. In 1984 landless families formed the Landless Workers’ Movement (MST), which began occupying big estates that were not being farmed. Military rule ended in 1985, and the 1988 Constitution said that land must serve a “social function”. This meant the govt. could take over big estates that were left unused and give them to landless families, paying the owners compensation. Fights over land often turned violent. Soybean yields hardly changed during the decade, since farmers had to manage without subsidies.",
         "numbers":  [
-                        "Prices then started rising so fast, sometimes more than 1,000% in a year, that money lost its value within weeks."
+                        "Phosphorus/ha: 14.9 (1980) → 9.3 kg (1990), −38%",
+                        "GDP per capita: US$6,609 (1980) → US$6,279 (1990), −5%",
+                        "Cropland: 62.8 (1985) → 56.5 Mha (1990)"
                     ]
     },
     {
@@ -586,7 +646,8 @@
         "title":  "Mercosur and the Real Plan",
         "description":  "The govt. removed many price supports and joined Mercosur (1991), a trade bloc with Argentina, Paraguay and Uruguay that cut taxes on trade between them. In 1994 the Real Plan brought in a new currency, the real, and brought hyperinflation under control, so farmers could plan and borrow again.",
         "numbers":  [
-
+                        "Soybean yield: 1,732 (1990) → 2,163 kg/ha (1994), +25%",
+                        "Wheat: 3.1 (1990) → 1.5 Mt (1995)"
                     ]
     },
     {
@@ -595,9 +656,10 @@
         "end":  1996,
         "label":  "1996",
         "title":  "The Kandir Law and PRONAF",
-        "description":  "The Kandir Law, named after Antônio Kandir, the politician who wrote it, removed a state tax on goods called ICMS from exports of raw and semi-processed products such as soybeans. This made Brazilian crops cheaper for foreign buyers, though critics say it also pushed Brazil to ship out raw soybeans instead of processing them at home. The same year PRONAF (the National Programme for Strengthening Family Farming) began giving cheap loans to small family farms, which had mostly been left out of the earlier credit schemes.",
+        "description":  "The Kandir Law, named after Antônio Kandir, the politician who wrote it, removed a state tax on goods called ICMS from exports of raw and semi-processed products such as soybeans. This made Brazilian crops cheaper for foreign buyers, though critics say it also pushed Brazil to ship out raw soybeans instead of processing them at home. The same year PRONAF (the National Programme for Strengthening Family Farming) began giving cheap loans to small family farms, which had mostly been left out of the earlier credit schemes. Also in 1996, police killed 19 landless workers who were blocking a highway at Eldorado dos Carajás in the Amazon state of Pará.",
         "numbers":  [
-                        "Also in 1996, police killed 19 landless workers who were blocking a highway at Eldorado dos Carajás in the Amazon state of Pará."
+                        "Soybean exports: 3.7 (1996) → 8.3 Mt (1997), \u003e2×",
+                        "Soybean oil exports: 1.33 (1996) → 1.07 Mt (2000)"
                     ]
     },
     {
@@ -606,9 +668,10 @@
         "end":  1999,
         "label":  "1999",
         "title":  "A cheaper real",
-        "description":  "Brazil stopped propping up the real and let its value fall against the US dollar. This meant a foreign buyer’s dollar bought more Brazilian soybeans, and Brazilian farmers earned more reais for every dollar of crops they sold abroad.",
+        "description":  "Brazil stopped propping up the real and let its value fall against the US dollar. This meant a foreign buyer’s dollar bought more Brazilian soybeans, and Brazilian farmers earned more reais for every dollar of crops they sold abroad. Over the 1990s soybean yields rose 39% and exports nearly tripled, while farming’s share of the economy fell from 10% to 5% as other parts of the economy grew.",
         "numbers":  [
-                        "Over the 1990s soybean yields rose 39% and exports nearly tripled, while farming’s share of the economy fell from 10% to 5% as other parts of the economy grew."
+                        "Soybean exports: 8.9 (1999) → 19.9 Mt (2003)",
+                        "Soybean output: 31.0 → 51.9 Mt (1999–2003), +67%"
                     ]
     },
     {
@@ -628,9 +691,10 @@
         "end":  2004,
         "label":  "2004",
         "title":  "Amazon clearing peaks",
-        "description":  "Clearing of the Amazon rainforest reached a peak, much of it for cattle pasture and soybeans. The govt. responded with a plan that used satellites to spot new clearing almost as it happened and sent inspectors and police after illegal clearers.",
+        "description":  "Clearing of the Amazon rainforest reached a peak, much of it for cattle pasture and soybeans. The govt. responded with a plan that used satellites to spot new clearing almost as it happened and sent inspectors and police after illegal clearers. Forest loss roughly halved, from about 3.6 million hectares a year in 2000–05 to about 1.9 million hectares a year in 2010–15.",
         "numbers":  [
-                        "Forest loss roughly halved, from about 3.6 million hectares a year in 2000–05 to about 1.9 million hectares a year in 2010–15."
+                        "Forest loss: 3.6 Mha/yr (2000–05) → 1.9 Mha/yr (2010–15)",
+                        "Forest: 618 (1990) → 493 Mha (2023), −20%"
                     ]
     },
     {
@@ -639,9 +703,9 @@
         "end":  2006,
         "label":  "2006",
         "title":  "The Soy Moratorium",
-        "description":  "After a campaign by Greenpeace, the big companies that buy and export Brazil’s soybeans agreed to the Soy Moratorium, a promise not to buy soybeans grown on newly cleared Amazon land.",
+        "description":  "After a campaign by Greenpeace, the big companies that buy and export Brazil’s soybeans agreed to the Soy Moratorium, a promise not to buy soybeans grown on newly cleared Amazon land. In its first ten years it cut deforestation in the soy-growing parts of the Amazon by about 35%.",
         "numbers":  [
-                        "In its first ten years it cut deforestation in the soy-growing parts of the Amazon by about 35%."
+
                     ]
     },
     {
@@ -661,9 +725,11 @@
         "end":  2019,
         "label":  "2010s",
         "title":  "Two harvests a year and no-till",
-        "description":  "This protected the soil and gave two harvests a year from the same land.",
+        "description":  "Farmers began planting a second maize crop (called safrinha, “little harvest”) straight after the soybean harvest, and spread no-till farming, where seeds go straight into the leftover stalks of the last crop without ploughing, to about 40 million hectares. This protected the soil and gave two harvests a year from the same land.",
         "numbers":  [
-                        "Farmers began planting a second maize crop (called safrinha, “little harvest”) straight after the soybean harvest, and spread no-till farming, where seeds go straight into the leftover stalks of the last crop without ploughing, to about 40 million hectares."
+                        "Maize: 55.4 (2010) → 131.9 Mt (2023)",
+                        "Maize exports: 10.8 (2010) → 55.9 Mt (2023)",
+                        "Cropland: 61.7 → 63.6 Mha, +3%"
                     ]
     },
     {
@@ -672,9 +738,9 @@
         "end":  2012,
         "label":  "2012",
         "title":  "The new Forest Code",
-        "description":  "It forgave some illegal clearing done before 2008 and set up a national register of rural properties, so the govt. could see who held which land. Many people took the pardon as a sign that the rules could be bent again.",
+        "description":  "The Forest Code, the law that says how much of every farm must be left as native forest (80% in the Amazon), was rewritten. It forgave some illegal clearing done before 2008 and set up a national register of rural properties, so the govt. could see who held which land. Many people took the pardon as a sign that the rules could be bent again.",
         "numbers":  [
-                        "The Forest Code, the law that says how much of every farm must be left as native forest (80% in the Amazon), was rewritten."
+                        "Forest loss: 1.9 (2010–15) → 3.3 Mha/yr (2020–23)"
                     ]
     },
     {
@@ -685,7 +751,7 @@
         "title":  "China becomes the main customer",
         "description":  "China became Brazil’s biggest farm trading partner, and Brazil passed the US as the world’s top soybean exporter.",
         "numbers":  [
-
+                        "Soybean exports: 32.5 (2012) → 42.8 Mt (2013) → 98.8 Mt (2024)"
                     ]
     },
     {
@@ -696,7 +762,7 @@
         "title":  "A deep recession",
         "description":  "A deep recession hit Brazil, and people lost jobs and income.",
         "numbers":  [
-
+                        "GDP per capita: US$9,338 (2014) → US$8,578 (2016), −8%"
                     ]
     },
     {
@@ -705,9 +771,10 @@
         "end":  2019,
         "label":  "2018–19",
         "title":  "Trade war boosts soybean exports",
-        "description":  "African swine fever in China also raised demand for Brazilian pork and beef. In 2019 Brazil complained at the WTO that India’s sugar subsidies were pushing down the world sugar prices Brazilian growers depend on, and fires in the Amazon caused anger around the world.",
+        "description":  "When China put tariffs on US soybeans during the trade war, it turned to Brazil as its main supplier, and Brazil’s soybean exports jumped 23% in 2018. African swine fever in China also raised demand for Brazilian pork and beef. In 2019 Brazil complained at the WTO that India’s sugar subsidies were pushing down the world sugar prices Brazilian growers depend on, and fires in the Amazon caused anger around the world.",
         "numbers":  [
-                        "When China put tariffs on US soybeans during the trade war, it turned to Brazil as its main supplier, and Brazil’s soybean exports jumped 23% in 2018."
+                        "Soybean exports: 68.2 (2017) → 83.6 Mt (2018), +23%",
+                        "Beef value: 27.8 → 33.7 bn int$ (2018–20), +21%"
                     ]
     },
     {
@@ -727,9 +794,10 @@
         "end":  2024,
         "label":  "2024",
         "title":  "Floods in Rio Grande do Sul",
-        "description":  "Huge floods hit Rio Grande do Sul, a major farming state in the south, destroying crops, homes and roads. A new law in the soy state of Mato Grosso took away tax breaks from companies that signed voluntary forest agreements like the Soy Moratorium.",
+        "description":  "Huge floods hit Rio Grande do Sul, a major farming state in the south, destroying crops, homes and roads. Even so, soybean output reached 144.5 million tonnes on 45.9 million hectares, though yields were 4% lower than in 2020. A new law in the soy state of Mato Grosso took away tax breaks from companies that signed voluntary forest agreements like the Soy Moratorium.",
         "numbers":  [
-                        "Even so, soybean output reached 144.5 million tonnes on 45.9 million hectares, though yields were 4% lower than in 2020."
+                        "Soybean output: 152.1 → 144.5 Mt, −5%",
+                        "Maize exports: 55.9 → 39.8 Mt, −29%"
                     ]
     },
     {
