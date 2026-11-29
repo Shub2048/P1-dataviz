@@ -899,11 +899,12 @@ a.topbar-title:hover {
   outline-offset: 2px;
 }
 
+/* What the chart shows: the last line above the chart, after the legend and search. */
 .chart-method {
-  flex-basis: 100%;
-  margin: 0.5rem 0 0;
+  margin: 0.85rem 0 0;
   font-size: 0.95rem;
-  color: var(--muted);
+  font-weight: 600;
+  color: var(--ink-2);
 }
 
 .chart-legend {
@@ -913,6 +914,11 @@ a.topbar-title:hover {
   margin: 0.9rem 0 0.5rem;
   padding: 0;
   list-style: none;
+}
+
+/* A hidden legend (e.g. the bar chart's crop key on other charts) must stay hidden despite display: flex. */
+.chart-legend[hidden] {
+  display: none;
 }
 
 /* Legend entries are toggle buttons: pressed = line shown. */
