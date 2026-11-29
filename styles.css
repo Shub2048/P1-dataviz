@@ -1120,10 +1120,6 @@ a.topbar-title:hover {
   stroke-width: 0.8;
 }
 
-.is-tracing .time-dot {
-  fill-opacity: 0.1;
-}
-
 /* Crop search / a picked crop: a pale overlay washes out every other dot; the matching dots and their
    trend lines sit above it. */
 .search-overlay {
@@ -1225,10 +1221,6 @@ a.topbar-title:hover {
 
 .stat-row.is-pickable.is-match {
   box-shadow: inset 3px 0 0 var(--ink);
-}
-
-.is-tracing .time-dot.is-current {
-  fill-opacity: 0.35;
 }
 
 /* Bubble charts over time: same idea, bigger marks, so lighter and with a thin outline. */
